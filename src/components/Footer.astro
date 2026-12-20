@@ -1,0 +1,73 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../config';
+import { useT } from '../i18n/ui';
+const { t } = useT(Astro);
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container inner">
+    <div class="brand">
+      <Logo size={32} />
+      <p>{t.footer.tagline}</p>
+    </div>
+    <nav aria-label={t.a11y.footerNav}>
+      <a href="#servicos">{t.nav.services}</a>
+      <a href="#projetos">{t.nav.projects}</a>
+      <a href="#processo">{t.nav.process}</a>
+      <a href="#duvidas">{t.nav.faq}</a>
+      <a href="#contato">{t.nav.contact}</a>
+    </nav>
+    {SITE.email && <a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+  </div>
+  <div class="container legal">
+    <p>© {year} VSRTech. {t.footer.rights}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding-top: 3.5rem;
+    background: var(--bg-2);
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+  .brand p {
+    margin-top: 0.9rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.7rem 2.5rem;
+  }
+  nav a,
+  .mail {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  nav a:hover,
+  .mail:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .legal {
+    margin-top: 3rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 0.8rem;
+  }
+  @media (max-width: 760px) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,169 @@
+---
+import Flag from './Flag.astro';
+import Icon from './Icon.astro';
+import { useT, langs, htmlLang, homePath, languages } from '../i18n/ui';
+const { t, lang } = useT(Astro);
+---
+<div class="lang" data-lang>
+  <button
+    type="button"
+    class="lang-btn"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="lang-menu"
+    aria-label={`${t.a11y.language}: ${languages[lang]}`}
+    data-lang-btn
+  >
+    <Flag lang={lang} />
+    <span class="code" aria-hidden="true">{lang.toUpperCase()}</span>
+    <Icon name="chevron" size={14} class="chev" />
+  </button>
+  <ul class="lang-menu" id="lang-menu" data-lang-menu>
+    {langs.map((l) => (
+      <li>
+        <a href={homePath(l)} hreflang={htmlLang[l]} lang={htmlLang[l]} aria-current={l === lang ? 'page' : undefined}>
+          <Flag lang={l} />
+          <span>{languages[l]}</span>
+          {l === lang && <Icon name="check" size={16} class="tick" />}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .lang {
+    position: relative;
+  }
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 38px;
+    padding: 0 0.65rem 0 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .lang-btn:hover,
+  .lang-btn[aria-expanded='true'] {
+    border-color: rgba(16, 217, 138, 0.45);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .lang-btn :global(.chev) {
+    color: var(--muted);
+    transform: rotate(90deg);
+    transition: transform 0.25s var(--ease-out);
+  }
+  .lang-btn[aria-expanded='true'] :global(.chev) {
+    transform: rotate(-90deg);
+  }
+  .lang-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 60;
+    min-width: 11.5rem;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border-radius: 14px;
+    border: 1px solid var(--line-strong);
+    background: rgba(11, 20, 18, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.97);
+    transform-origin: top right;
+    transition:
+      opacity 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out),
+      visibility 0s 0.2s;
+  }
+  .lang-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out),
+      visibility 0s;
+  }
+  .lang-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .lang-menu a:hover,
+  .lang-menu a:focus-visible {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+  }
+  .lang-menu a[aria-current='page'] {
+    color: var(--text);
+  }
+  .lang-menu :global(.tick) {
+    margin-left: auto;
+    color: var(--emerald);
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-lang]');
+  if (root) {
+    const btn = root.querySelector<HTMLButtonElement>('[data-lang-btn]')!;
+    const menu = root.querySelector<HTMLElement>('[data-lang-menu]')!;
+    const items = () => Array.from(menu.querySelectorAll<HTMLAnchorElement>('a'));
+    const setOpen = (open: boolean, focusFirst = false) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('is-open', open);
+      if (open && focusFirst) (items().find((a) => a.getAttribute('aria-current')) || items()[0])?.focus();
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setOpen(true, true);
+      }
+    });
+    menu.addEventListener('keydown', (e) => {
+      const list = items();
+      const i = list.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        list[(i + 1) % list.length].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        list[(i - 1 + list.length) % list.length].focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget as Node)) setOpen(false);
+    });
+  }
+</script>

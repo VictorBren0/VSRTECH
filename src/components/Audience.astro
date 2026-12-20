@@ -1,0 +1,69 @@
+---
+import { useT } from '../i18n/ui';
+const { t } = useT(Astro);
+const items = t.audience.items;
+---
+<section class="section audience" aria-labelledby="para-quem-title">
+  <div class="container grid">
+    <div class="section-head" data-reveal>
+      <h2 id="para-quem-title">{t.audience.title}</h2>
+      <p>{t.audience.lede}</p>
+    </div>
+    <ul class="list">
+      {items.map((it, i) => (
+        <li data-reveal style={`--d:${i}`}>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .section-head {
+    margin-bottom: 0;
+    position: sticky;
+    top: 6rem;
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .list li {
+    display: grid;
+    grid-template-columns: minmax(9rem, 0.8fr) 1.2fr;
+    gap: 0.5rem 2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .list p {
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .section-head {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .list li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

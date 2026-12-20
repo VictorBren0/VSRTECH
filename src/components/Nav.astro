@@ -1,0 +1,182 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import { useT } from '../i18n/ui';
+const { t } = useT(Astro);
+const links = [
+  { href: '#servicos', label: t.nav.services },
+  { href: '#projetos', label: t.nav.projects },
+  { href: '#processo', label: t.nav.process },
+  { href: '#duvidas', label: t.nav.faq },
+  { href: '#contato', label: t.nav.contact },
+];
+---
+<header class="nav" data-nav>
+  <div class="container nav-inner">
+    <Logo />
+    <nav aria-label={t.a11y.mainNav}>
+      <ul class="nav-links" id="nav-menu" data-menu>
+        {links.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+        <li class="nav-menu-cta"><a class="btn btn-primary" href="#contato">{t.nav.cta}</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <LangSwitch />
+      <a class="btn btn-primary btn-sm nav-cta" href="#contato">{t.nav.cta}</a>
+    </div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-toggle data-open-label={t.a11y.openMenu} data-close-label={t.a11y.closeMenu}>
+      <span class="sr-only">{t.a11y.openMenu}</span>
+      <Icon name="menu" size={22} class="i-open" />
+      <Icon name="close" size={22} class="i-close" />
+    </button>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    transition: background-color 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.is-scrolled {
+    background: rgba(6, 10, 9, 0.72);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom-color: var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 76px;
+  }
+  nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    font-family: var(--font-display);
+    font-weight: 550;
+    font-size: 0.97rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: var(--text);
+  }
+  .nav-end {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .nav-menu-cta,
+  .nav-toggle {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .nav-inner {
+      gap: 0.75rem;
+    }
+    .nav-end {
+      margin-left: auto;
+    }
+    .nav-cta {
+      display: none;
+    }
+    nav {
+      justify-content: flex-end;
+    }
+    .nav-toggle {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+    }
+    .nav-toggle :global(.i-close) {
+      display: none;
+    }
+    .nav-toggle[aria-expanded='true'] :global(.i-close) {
+      display: block;
+    }
+    .nav-toggle[aria-expanded='true'] :global(.i-open) {
+      display: none;
+    }
+    nav {
+      flex: 0;
+    }
+    .nav-links {
+      position: fixed;
+      inset: 76px 0 auto 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 0.75rem 1.25rem 1.5rem;
+      background: rgba(6, 10, 9, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+      transition: clip-path 0.45s var(--ease-out), visibility 0s 0.45s;
+    }
+    .nav-links.is-open {
+      clip-path: inset(0 0 0 0);
+      visibility: visible;
+      transition: clip-path 0.45s var(--ease-out), visibility 0s;
+    }
+    .nav-links li a {
+      display: block;
+      padding: 0.95rem 0.25rem;
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-menu-cta {
+      display: block;
+      margin-top: 1.25rem;
+    }
+    .nav-links .nav-menu-cta a {
+      display: flex;
+      border-bottom: 0;
+      padding: 0;
+      color: var(--ink-on-accent);
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-toggle]')!;
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('.sr-only')!.textContent = (open ? toggle.dataset.closeLabel : toggle.dataset.openLabel) || '';
+    menu.classList.toggle('is-open', open);
+    if (open) nav.classList.add('is-scrolled');
+    else onScroll();
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+</script>

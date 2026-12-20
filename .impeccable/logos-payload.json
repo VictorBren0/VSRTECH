@@ -1,0 +1,42 @@
+{
+  "title": "VSRTech — escolha o logo",
+  "question": "Três caminhos de logo. O escolhido será redesenhado por mim em vetor (SVG) com acabamento final. Use 'orientação' para pedir ajustes.",
+  "options": [
+    {
+      "id": "logo-1",
+      "label": "1 — Símbolo V + nome",
+      "kicker": "LOGO",
+      "thesis": "Duas hastes (web e mobile) que se encontram num nó, formando um V.",
+      "palette": ["#07080C", "#4F6BFF", "#9B5CFF", "#FFFFFF"],
+      "materials": ["símbolo + wordmark", "ícone de app"],
+      "viewport": "Ícone forte sozinho; funciona bem como favicon e ícone de app.",
+      "risk": "V com gradiente é um caminho comum em tech.",
+      "sketch": ".impeccable/logos/logo-1.png"
+    },
+    {
+      "id": "logo-2",
+      "label": "2 — Monograma VSR",
+      "kicker": "LOGO",
+      "thesis": "V, S e R num traço contínuo dentro de um squircle com gradiente.",
+      "palette": ["#07080C", "#4F6BFF", "#9B5CFF", "#FFFFFF"],
+      "materials": ["monograma monoline", "squircle"],
+      "viewport": "Parece ícone de app pronto; ótimo para redes sociais.",
+      "risk": "Em tamanho muito pequeno o traço fino pode perder leitura.",
+      "sketch": ".impeccable/logos/logo-2.png"
+    },
+    {
+      "id": "logo-3",
+      "label": "3 — Wordmark com cursor",
+      "kicker": "LOGO",
+      "thesis": "'VSR' pesado e 'Tech' leve, com o traço do T virando um cursor de texto iluminado.",
+      "palette": ["#07080C", "#4F6BFF", "#9B5CFF", "#FFFFFF"],
+      "materials": ["tipografia", "cursor com glow"],
+      "viewport": "Assinatura de quem escreve código; o ícone é o V com o cursor.",
+      "risk": "O ícone de app sozinho é menos distinto que os outros.",
+      "sketch": ".impeccable/logos/logo-3.png"
+    }
+  ],
+  "reroll": false,
+  "canon": false,
+  "steer": true
+}

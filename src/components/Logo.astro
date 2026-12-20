@@ -1,0 +1,19 @@
+---
+import Monogram from './Monogram.astro';
+import { useT, homePath } from '../i18n/ui';
+interface Props { size?: number; href?: string }
+const { t, lang } = useT(Astro);
+const { size = 36, href = homePath(lang) } = Astro.props;
+---
+<a class="logo" href={href} aria-label={t.a11y.home}>
+  <Monogram size={size} />
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    border-radius: 10px;
+  }
+</style>

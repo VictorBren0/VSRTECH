@@ -1,0 +1,29 @@
+---
+// Ícones de marca (simple-icons) para plataformas e tecnologias.
+import * as si from 'simple-icons';
+interface Props { name: keyof typeof map; size?: number; class?: string; color?: boolean }
+const map = {
+  apple: si.siApple,
+  android: si.siAndroid,
+  react: si.siReact,
+  next: si.siNextdotjs,
+  expo: si.siExpo,
+  flutter: si.siFlutter,
+  swift: si.siSwift,
+  kotlin: si.siKotlin,
+  node: si.siNodedotjs,
+  typescript: si.siTypescript,
+};
+const { name, size = 20, class: cls = '', color = false } = Astro.props;
+const icon = map[name];
+---
+<svg
+  class={cls}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={color ? `#${icon.hex}` : 'currentColor'}
+  aria-hidden="true"
+>
+  <path d={icon.path} />
+</svg>

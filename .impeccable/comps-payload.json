@@ -1,0 +1,42 @@
+{
+  "title": "VSRTech — escolha a composição da página inicial",
+  "question": "Três composições no estilo escolhido (escuro com brilho, nível Raycast). Qual vira o site? Use 'orientação' para combinar partes, por exemplo: 'hero da B com serviços da C'.",
+  "options": [
+    {
+      "id": "comp-a",
+      "label": "A — Clássica dividida",
+      "kicker": "COMPOSIÇÃO",
+      "thesis": "Título à esquerda, notebook e celular flutuando à direita sobre o brilho.",
+      "palette": ["#07080C", "#4F6BFF", "#9B5CFF", "#FFFFFF"],
+      "materials": ["mockups de notebook e celular", "glow azul-violeta", "cards de vidro"],
+      "viewport": "Hero em duas colunas; abaixo, cards 'Aplicações Web' e 'Apps Mobile'.",
+      "risk": "A mais familiar das três: segura, porém menos memorável.",
+      "sketch": ".impeccable/mocks/comp-a.png"
+    },
+    {
+      "id": "comp-b",
+      "label": "B — Janela de produto central",
+      "kicker": "COMPOSIÇÃO",
+      "thesis": "Título centralizado e uma grande janela de app com alternador Web/Mobile, igual à Raycast.",
+      "palette": ["#07080C", "#4F6BFF", "#9B5CFF", "#FFFFFF"],
+      "materials": ["janela estilo macOS", "iPhone sobreposto", "feixe de luz"],
+      "viewport": "Centralizado; o alternador Web/Mobile troca a tela mostrada (interativo no site real).",
+      "risk": "Depende de uma tela de app bem desenhada; uso dados fictícios marcados como exemplo.",
+      "sketch": ".impeccable/mocks/comp-b.png"
+    },
+    {
+      "id": "comp-c",
+      "label": "C — Bento de serviços",
+      "kicker": "COMPOSIÇÃO",
+      "thesis": "Título grande e logo abaixo um mosaico (bento) com os serviços, cada um com prévia visual.",
+      "palette": ["#07080C", "#4F6BFF", "#9B5CFF", "#FFFFFF"],
+      "materials": ["bento de vidro", "ícones 3D suaves", "bordas iluminadas"],
+      "viewport": "Os serviços aparecem já na primeira dobra: Web, Mobile, Design, APIs, Publicação.",
+      "risk": "Lista serviços (Design, APIs, Publicação) que você precisa confirmar que oferece.",
+      "sketch": ".impeccable/mocks/comp-c.png"
+    }
+  ],
+  "reroll": false,
+  "canon": false,
+  "steer": true
+}

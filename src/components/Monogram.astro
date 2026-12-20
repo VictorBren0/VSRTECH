@@ -1,0 +1,53 @@
+---
+// Monograma VSR: V, S e R em um traço contínuo dentro de um squircle.
+interface Props {
+  size?: number;
+  class?: string;
+  mono?: boolean; // versão de uma cor (contorno), para fundos claros
+}
+const { size = 36, class: cls = '', mono = false } = Astro.props;
+const id = `vsr-g-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg
+  class={cls}
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  role="img"
+  aria-label="VSRTech"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  {!mono && (
+    <defs>
+      <linearGradient id={id} x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#22F09A" />
+        <stop offset="1" stop-color="#10D98A" />
+      </linearGradient>
+      <linearGradient id={`${id}-h`} x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.25" />
+        <stop offset="0.55" stop-color="#fff" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+  )}
+  <rect
+    x={mono ? 3.5 : 0}
+    y={mono ? 3.5 : 0}
+    width={mono ? 93 : 100}
+    height={mono ? 93 : 100}
+    rx={mono ? 25 : 27}
+    fill={mono ? 'none' : `url(#${id})`}
+    stroke={mono ? 'currentColor' : 'none'}
+    stroke-width={mono ? 7 : 0}
+  />
+  {!mono && <rect width="100" height="100" rx="27" fill={`url(#${id}-h)`} />}
+  <g
+    fill="none"
+    stroke={mono ? 'currentColor' : '#ffffff'}
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M19 32 L30.2 62.6 Q31.8 67 36.4 67 L51.5 67 A8.5 8.5 0 0 0 51.5 50 L44.5 50 A8.5 8.5 0 0 1 44.5 33 L71.5 33 A8.5 8.5 0 0 1 71.5 50 L64 50" />
+    <path d="M68.5 52.5 L80.5 67" />
+  </g>
+</svg>

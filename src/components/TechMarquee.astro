@@ -1,0 +1,124 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import { useT } from '../i18n/ui';
+const { t } = useT(Astro);
+const techs = [
+  { name: 'React', icon: 'react' },
+  { name: 'Next.js', icon: 'next' },
+  { name: 'React Native', icon: 'react' },
+  { name: 'Expo', icon: 'expo' },
+  { name: 'Flutter', icon: 'flutter' },
+  { name: 'Swift', icon: 'swift' },
+  { name: 'Kotlin', icon: 'kotlin' },
+  { name: 'Node.js', icon: 'node' },
+  { name: 'TypeScript', icon: 'typescript' },
+] as const;
+// Cada faixa repete a lista para ficar mais larga que qualquer tela; são duas faixas em sequência,
+// e a animação desloca exatamente uma faixa, então o loop não tem emenda.
+const loop = [...techs, ...techs, ...techs];
+---
+<section class="tech" aria-labelledby="tech-title">
+  <div class="container head" data-reveal>
+    <h2 id="tech-title">{t.tech.title}</h2>
+    <p>{t.tech.lede}</p>
+  </div>
+  <div class="marquee" data-reveal style="--d:1">
+    <ul class="track">
+      {loop.map((t, i) => (
+        <li aria-hidden={i >= techs.length ? 'true' : undefined}><BrandIcon name={t.icon} size={22} /> {t.name}</li>
+      ))}
+    </ul>
+    <ul class="track" aria-hidden="true">
+      {loop.map((t) => (
+        <li><BrandIcon name={t.icon} size={22} /> {t.name}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tech {
+    padding-block: clamp(2rem, 3.5vw, 2.75rem);
+    border-block: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+  }
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .head p {
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+  .marquee {
+    display: flex;
+    margin-top: 1.6rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .track {
+    flex: none;
+    display: flex;
+    gap: 1.25rem;
+    padding: 0 1.25rem 0 0;
+    list-style: none;
+    margin: 0;
+    animation: scroll 95s linear infinite;
+  }
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+  .track li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    height: 50px;
+    padding: 0 1.4rem;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap;
+    color: var(--text);
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .track li :global(svg) {
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+  .track li:hover {
+    border-color: var(--line-strong);
+  }
+  .track li:hover :global(svg) {
+    color: var(--emerald);
+  }
+  @keyframes scroll {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .track {
+      flex-wrap: wrap;
+      animation: none;
+    }
+    .track[aria-hidden],
+    .track li[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

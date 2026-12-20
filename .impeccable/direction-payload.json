@@ -1,0 +1,69 @@
+{
+  "title": "VSRTech — escolha o mundo visual",
+  "question": "Esta é a direção sorteada para o site. Mantenha, troque por uma alternativa, peça outro sorteio ou escolha o padrão de mercado.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Linhas de Metrô",
+      "kicker": "DIREÇÃO SORTEADA",
+      "lineage": "Sinalização de metrô e mapas de linhas (wayfinding)",
+      "thesis": "Seu projeto vira uma viagem: Linha Web e Linha Mobile, com estações claras da conversa até a publicação.",
+      "palette": ["#F3F2ED", "#121212", "#2450E6", "#FF6A13", "#FFD21F"],
+      "materials": ["placas esmaltadas", "pictogramas", "mapa de linhas", "números de plataforma"],
+      "viewport": "Uma placa de sinalização gigante com 'VSRTech' e duas linhas coloridas (Web e Mobile) que atravessam a tela até o botão 'Pedir orçamento'.",
+      "risk": "Se a metáfora for literal demais (trens, bilhetes), vira tema infantil; precisa ficar no rigor gráfico da sinalização.",
+      "sketch": ".impeccable/sketches/assigned.png"
+    },
+    {
+      "id": "challenger-depot-blind",
+      "label": "Letreiro de Destino",
+      "lineage": "Rolos de destino de ônibus/bonde em lona tingida",
+      "thesis": "Cada serviço e cada projeto é um 'destino' que gira e trava na janela do letreiro.",
+      "palette": ["#1F4A34", "#F2C200", "#EDE8DA"],
+      "materials": ["lona tingida", "costura", "ilhoses", "letra condensada amarela"],
+      "viewport": "Uma janela de letreiro no topo girando entre 'APPS WEB' e 'APPS MOBILE', com o botão de orçamento costurado abaixo.",
+      "risk": "Verde e amarelo intensos podem soar retrô/patriótico demais para alguns clientes.",
+      "case": "Combina bem: o giro do letreiro é uma assinatura de movimento forte; perde um pouco em clareza nas seções longas.",
+      "sketch": ".impeccable/sketches/challenger-depot-blind.png",
+      "hero": "https://impeccable.style/worlds/cards/operate-c-depot-blind-courses-hero.webp"
+    },
+    {
+      "id": "challenger-seed-packet",
+      "label": "Envelope de Sementes",
+      "lineage": "Expositor de envelopes de sementes de loja de ferragens",
+      "thesis": "Cada app entregue é um envelope: na frente a promessa pintada, no verso a ficha técnica.",
+      "palette": ["#D8432B", "#4E8A3A", "#E9DFC6", "#8C9196"],
+      "materials": ["guache", "papel kraft", "tipografia de almanaque"],
+      "viewport": "Um expositor com envelopes dos seus projetos reais; ao virar, mostra stack, plataforma e prazo.",
+      "risk": "Tom artesanal pode brigar com 'tecnologia moderna'.",
+      "case": "Funciona muito bem para o portfólio, mas o tom rústico se afasta do 'profissional e moderno' que você pediu.",
+      "sketch": ".impeccable/sketches/challenger-seed-packet.png",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-seed-packet-rack-hero.webp"
+    },
+    {
+      "id": "challenger-terminal",
+      "label": "Terminal Fósforo",
+      "lineage": "Terminal de fósforo verde numa sala de máquinas",
+      "thesis": "O site é uma conversa num terminal: você digita o que precisa e a VSRTech responde.",
+      "palette": ["#0B0F0B", "#39FF6A", "#1E7A36"],
+      "materials": ["vidro curvo", "brilho de fósforo", "cursor piscando"],
+      "viewport": "Tela preta com cursor verde digitando 'apps web e mobile, do zero à loja' e um prompt para pedir orçamento.",
+      "risk": "Fala com devs, mas afasta donos de negócio não técnicos; perto do clichê 'escuro + neon'.",
+      "case": "Comunica 'feito por dev' na hora, mas perde identificação com a maior parte do seu público.",
+      "sketch": ".impeccable/sketches/challenger-terminal.png",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-phosphor-terminal-midnight-hero.webp"
+    }
+  ],
+  "reroll": true,
+  "canon": true,
+  "canonCard": {
+    "label": "Padrão de agência tech",
+    "thesis": "O que o mercado costuma fazer, executado com capricho.",
+    "palette": ["#0A0F1F", "#5B6CFF", "#9B5CFF", "#FFFFFF"],
+    "materials": ["gradientes", "mockups de celular e notebook", "cards"],
+    "viewport": "Fundo escuro com gradiente, título grande à esquerda, mockups de celular e notebook à direita.",
+    "risk": "Fica parecido com centenas de sites de software house.",
+    "sketch": ".impeccable/sketches/canon.png"
+  },
+  "steer": true
+}

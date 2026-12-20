@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T15:09:29Z",
+  "title": "Design System: VSRTech",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "tonalRamp": [
+          "#020403",
+          "#060a09",
+          "#0b1412",
+          "#15231f",
+          "#2a3d38",
+          "#4f6660",
+          "#8ea59d",
+          "#dfece7"
+        ]
+      },
+      "ground-raised": {
+        "role": "neutral",
+        "displayName": "Raised Ground",
+        "tonalRamp": [
+          "#030605",
+          "#08100e",
+          "#0e1a17",
+          "#182824",
+          "#2d433d",
+          "#536b64",
+          "#92aaa2",
+          "#e1eee9"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Glass Low",
+        "tonalRamp": [
+          "#040807",
+          "#0b1412",
+          "#101b18",
+          "#1a2b27",
+          "#30463f",
+          "#576f68",
+          "#96aea6",
+          "#e3efea"
+        ]
+      },
+      "surface-high": {
+        "role": "neutral",
+        "displayName": "Glass High",
+        "tonalRamp": [
+          "#050a09",
+          "#0b1412",
+          "#101b18",
+          "#1f322d",
+          "#354c45",
+          "#5c756d",
+          "#9bb3ab",
+          "#e5f1ec"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Mint Hairline",
+        "canonical": "rgba(150, 255, 214, 0.09)"
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Mint Hairline Strong",
+        "canonical": "rgba(150, 255, 214, 0.18)"
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "tonalRamp": [
+          "#1d2724",
+          "#38463f",
+          "#56675f",
+          "#78897f",
+          "#9cb0a6",
+          "#c2d4cc",
+          "#dbebe4",
+          "#eefaf5"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Sage",
+        "tonalRamp": [
+          "#1c2522",
+          "#33413c",
+          "#4d5d57",
+          "#687b74",
+          "#869992",
+          "#9cb4ab",
+          "#c2d3cc",
+          "#e6efeb"
+        ]
+      },
+      "text-faint": {
+        "role": "neutral",
+        "displayName": "Lichen",
+        "tonalRamp": [
+          "#141b19",
+          "#26302d",
+          "#3a4642",
+          "#52605b",
+          "#6f8780",
+          "#90a49d",
+          "#b9c8c3",
+          "#e2eae7"
+        ]
+      },
+      "emerald": {
+        "role": "primary",
+        "displayName": "Signal Emerald",
+        "tonalRamp": [
+          "#00301c",
+          "#00522f",
+          "#007744",
+          "#009e5c",
+          "#10d98a",
+          "#54e8a8",
+          "#9ff3cf",
+          "#dcfcee"
+        ]
+      },
+      "emerald-hover": {
+        "role": "primary",
+        "displayName": "Emerald Lift",
+        "tonalRamp": [
+          "#00351f",
+          "#005a35",
+          "#00824b",
+          "#0fb06a",
+          "#34e6a0",
+          "#6cefb9",
+          "#a9f6d4",
+          "#e1fdf0"
+        ]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "Lit Teal",
+        "tonalRamp": [
+          "#00313a",
+          "#00525f",
+          "#007888",
+          "#00a3b6",
+          "#22d3ee",
+          "#67e3f5",
+          "#a9eff9",
+          "#e0fafd"
+        ]
+      },
+      "ink-on-accent": {
+        "role": "primary",
+        "displayName": "Deep Ink",
+        "tonalRamp": [
+          "#03140d",
+          "#082a1c",
+          "#0f402b",
+          "#18583b",
+          "#22714d",
+          "#3a8d66",
+          "#78b598",
+          "#cde6da"
+        ]
+      },
+      "success-soft": {
+        "role": "status",
+        "displayName": "Success"
+      },
+      "error-soft": {
+        "role": "status",
+        "displayName": "Error Text"
+      },
+      "error-edge": {
+        "role": "status",
+        "displayName": "Error Edge"
+      },
+      "mockup-traffic-red": {
+        "role": "mockup",
+        "displayName": "Traffic Red",
+        "scope": "device mockups only (hero stage, services art); hardware color, never UI"
+      },
+      "mockup-traffic-amber": {
+        "role": "mockup",
+        "displayName": "Traffic Amber",
+        "scope": "device mockups only (hero stage, services art); hardware color, never UI"
+      },
+      "mockup-traffic-green": {
+        "role": "mockup",
+        "displayName": "Traffic Green",
+        "scope": "device mockups only (hero stage, services art); hardware color, never UI"
+      },
+      "mockup-bezel-light": {
+        "role": "mockup",
+        "displayName": "Bezel Light",
+        "scope": "device mockups only (hero stage, services art); hardware color, never UI"
+      },
+      "mockup-bezel-dark": {
+        "role": "mockup",
+        "displayName": "Bezel Dark",
+        "scope": "device mockups only (hero stage, services art); hardware color, never UI"
+      },
+      "mockup-bezel-mid": {
+        "role": "mockup",
+        "displayName": "Bezel Mid",
+        "scope": "device mockups only (hero stage, services art); hardware color, never UI"
+      },
+      "mockup-bezel-mini": {
+        "role": "mockup",
+        "displayName": "Mini Bezel",
+        "scope": "device mockups only (hero stage, services art); hardware color, never UI"
+      },
+      "mockup-cutout": {
+        "role": "mockup",
+        "displayName": "Cutout Black",
+        "scope": "device mockups only (hero stage, services art); hardware color, never UI"
+      }
+    },
+    "gradients": [
+      {
+        "name": "brand",
+        "value": "linear-gradient(100deg, #10d98a 0%, #19d6b8 55%, #22d3ee 100%)",
+        "purpose": "Decorative only: process progress line (--grad). Never a button fill."
+      },
+      {
+        "name": "monogram",
+        "value": "linear-gradient(135deg, #10D98A, #22D3EE)",
+        "purpose": "Monogram squircle fill."
+      },
+      {
+        "name": "horizon",
+        "value": "linear-gradient(90deg, #10D98A, #eefaf5 50%, #22D3EE)",
+        "purpose": "Hero horizon stroke."
+      },
+      {
+        "name": "panel",
+        "value": "linear-gradient(180deg, #101b18, #0b1412)",
+        "purpose": "Glass panel and hero window surface."
+      }
+    ],
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, max 19ch, centered."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 and quote intro."
+      },
+      "title-lg": {
+        "displayName": "Title Large",
+        "purpose": "Service feature and project titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Process steps, extras, audience rows, marquee heading."
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "FAQ summaries."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Paragraph under each headline, Sage, max 36rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base reading text."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Card and step descriptions, tick lists."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons."
+      },
+      "chip-label": {
+        "displayName": "Chip Label",
+        "purpose": "Platform chips; trust row size."
+      },
+      "field-label": {
+        "displayName": "Field Label",
+        "purpose": "Form labels and legends."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Tags, legal, errors, mini-phone captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-rest",
+        "value": "0 1px 0 rgba(255,255,255,0.04) inset, 0 24px 60px -30px rgba(0,0,0,0.8)",
+        "purpose": "Glass panels."
+      },
+      {
+        "name": "primary-action",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -2px 0 rgba(3,20,13,0.18), 0 6px 20px -8px rgba(16,217,138,0.6)",
+        "purpose": "Primary button at rest."
+      },
+      {
+        "name": "primary-action-hover",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -2px 0 rgba(3,20,13,0.18), 0 10px 26px -8px rgba(16,217,138,0.7)",
+        "purpose": "Primary button hover."
+      },
+      {
+        "name": "product-glow",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 1px rgba(0,0,0,0.5), 0 0 22px rgba(16,217,138,0.4), 0 0 70px -6px rgba(16,217,138,0.4), 0 26px 90px -10px rgba(34,211,238,0.35)",
+        "purpose": "Hero web window only."
+      },
+      {
+        "name": "device-glow",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.25), 0 0 0 1px rgba(150,255,220,0.3), 0 30px 60px -20px rgba(0,0,0,0.9), 0 0 26px rgba(34,211,238,0.35)",
+        "purpose": "Hero phones."
+      },
+      {
+        "name": "demo-lift",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.08), 0 -10px 44px -14px rgba(16,217,138,0.55)",
+        "purpose": "Service mockups glowing upward from their base."
+      },
+      {
+        "name": "node-glow",
+        "value": "0 0 0 6px #08100e, 0 0 24px -4px rgba(16,217,138,0.7)",
+        "purpose": "Process nodes."
+      },
+      {
+        "name": "inset-well",
+        "value": "inset 0 0 0 1px rgba(16,217,138,0.25)",
+        "purpose": "Icon wells (on 8% emerald fill)."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 4px rgba(16,217,138,0.16)",
+        "purpose": "Inputs on focus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every spatial transition, reveal and entrance (--ease-out)."
+      },
+      {
+        "name": "ease-mockup-jump",
+        "value": "cubic-bezier(0.7, 0, 0.2, 1)",
+        "purpose": "Layout jumps inside mockup loops (wireframe morph, sidebar, tab indicator, resize)."
+      },
+      {
+        "name": "scroll-reveal",
+        "value": "opacity 0 -> 1, translateY 28px -> 0, blur 6px -> 0; 0.9s; delay var(--d) * 90ms",
+        "purpose": "[data-reveal] under html.js-reveal."
+      },
+      {
+        "name": "hero-entrance",
+        "value": "translateY 22px, blur 8px, opacity 0; 1s; delay var(--d) * 110ms + 80ms",
+        "purpose": "Hero .in elements."
+      },
+      {
+        "name": "button",
+        "value": "0.35s ease-out (transform, shadow); 0.25s (background, border)",
+        "purpose": "Buttons."
+      },
+      {
+        "name": "faq-expand",
+        "value": "height 0.45s ease-out; toggle 0.4s ease-out",
+        "purpose": "FAQ details."
+      },
+      {
+        "name": "loops",
+        "value": "wireframe morph 15s; chart 5s; android feed 10s; iphone cards 9s; tab 12s; services resize 12s; marquee 38s linear",
+        "purpose": "Mockup and marquee loops."
+      },
+      {
+        "name": "static-mode",
+        "value": "?estatico",
+        "purpose": "Query that disables entrance animations (screenshots)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation/transition 0.001ms, 1 iteration; reveal not armed; marquee wraps",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "900px"
+      },
+      {
+        "name": "nav",
+        "value": "860px"
+      },
+      {
+        "name": "footer",
+        "value": "760px"
+      },
+      {
+        "name": "form",
+        "value": "560px"
+      },
+      {
+        "name": "phone",
+        "value": "520px"
+      }
+    ],
+    "icons": {
+      "authored": "Inline SVG, 24-unit grid, stroke 1.75, round caps and joins, currentColor, no fill; default 20px.",
+      "brand": "simple-icons (Apple, Android, React, Next.js, Expo, Flutter, Swift, Kotlin, Node.js, TypeScript), single color currentColor."
+    },
+    "monogram": {
+      "construction": "100-unit squircle rx 27, emerald-to-teal 135deg; white 7-unit monoline V-S-R plus R leg, round caps/joins. Mono variant: outline squircle inset 3.5 rx 25 stroke 7 in currentColor.",
+      "lockup": "Monogram + 'Tech' only, Montserrat 700 1.4rem -0.035em, emerald drop-shadow 0 6px 18px rgba(16,217,138,0.28).",
+      "files": "marca/"
+    },
+    "mockup": {
+      "scope": "Hero stage and Services feature art only. Values here are intentional miniature UI and device hardware, not drift.",
+      "colors": [
+        "mockup-traffic-red",
+        "mockup-traffic-amber",
+        "mockup-traffic-green",
+        "mockup-bezel-light",
+        "mockup-bezel-dark",
+        "mockup-bezel-mid",
+        "mockup-bezel-mini",
+        "mockup-cutout"
+      ],
+      "radii": {
+        "skeleton-line": "3px",
+        "tab-glyph": "3-4px",
+        "url-bar/app-bar": "6px",
+        "sidebar-item/icon-tile": "7px",
+        "mini-card/fab": "8px",
+        "services-block": "9px",
+        "wireframe-block": "10px",
+        "phone-card/feed-row": "12px",
+        "android": "22px outer / 17px screen",
+        "android-mini": "16px",
+        "iphone": "32px outer / 27px screen",
+        "iphone-mini": "26px",
+        "window-dot/punch/avatar": "50%",
+        "island/indicators": "999px"
+      },
+      "sizes": {
+        "window-bar": "36px",
+        "services-bar": "28px",
+        "traffic-dot": "11px",
+        "skeleton-bar": "5-9px tall",
+        "mini-phone": "116x200px, 5px bezel",
+        "hero-phone": "17% of stage (27% <860px, 30% <520px), aspect 9/19, 6px bezel",
+        "bp-label": "0.6rem"
+      },
+      "fills": {
+        "skeleton-title": "rgba(238,250,245,0.55-0.75)",
+        "skeleton-line": "rgba(150,255,214,0.1-0.22)",
+        "block": "rgba(255,255,255,0.025-0.035) on Mint Hairline",
+        "hero-block": "rgba(16,217,138,0.1) + teal radial, rgba(16,217,138,0.4) border",
+        "accent-tiles": "solid emerald or teal (teal fills allowed inside mockups only)"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid emerald action with inset highlight and emerald under-glow; brightens on hover.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Pedir orçamento <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;height:52px;padding:0 1.6rem;border-radius:14px;font-family:'Montserrat Variable',ui-sans-serif,sans-serif;font-weight:650;font-size:1rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1),background-color .25s,border-color .25s}.ds-btn svg{transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn-primary{background:#10d98a;color:#03140d;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(3,20,13,.18),0 6px 20px -8px rgba(16,217,138,.6)}.ds-btn-primary:hover{background:#34e6a0;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(3,20,13,.18),0 10px 26px -8px rgba(16,217,138,.7)}.ds-btn-primary:hover svg{transform:translateX(3px)}.ds-btn-primary:active{transform:translateY(0)}.ds-btn:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: near-transparent fill, mint border.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Conhecer os serviços</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;height:52px;padding:0 1.6rem;border-radius:14px;font-family:'Montserrat Variable',ui-sans-serif,sans-serif;font-weight:650;font-size:1rem;letter-spacing:-.01em;text-decoration:none;color:#eefaf5;background:rgba(255,255,255,.015);border:1px solid rgba(220,255,240,.22);transition:background-color .25s,border-color .25s}.ds-btn-ghost:hover{border-color:rgba(220,255,240,.45);background:rgba(255,255,255,.04)}.ds-btn-ghost:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}"
+    },
+    {
+      "name": "Glass Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Primary surface: tonal gradient, mint hairline, top highlight, long soft drop.",
+      "html": "<div class=\"ds-panel\"><h3>Aplicações web</h3><p>Sistemas e painéis sob medida, rápidos em qualquer tela.</p></div>",
+      "css": ".ds-panel{max-width:420px;padding:1.75rem 2rem 2rem;background:linear-gradient(180deg,#101b18,#0b1412);border:1px solid rgba(150,255,214,.09);border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px -30px rgba(0,0,0,.8);color:#eefaf5;font-family:'Geist Variable',ui-sans-serif,sans-serif}.ds-panel h3{margin:0;font-family:'Montserrat Variable',ui-sans-serif,sans-serif;font-size:2rem;font-weight:700;letter-spacing:-.03em;line-height:1.08}.ds-panel p{margin:.7rem 0 0;color:#9cb4ab}"
+    },
+    {
+      "name": "Outline Card",
+      "kind": "card",
+      "refersTo": "card-outline",
+      "description": "Secondary grouping (service extras): flat outline, icon well, bullet list.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-well\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.6 6.2a4.4 4.4 0 0 0 5.6 5.6l-8.9 8.9a2.1 2.1 0 0 1-3-3z\"/><path d=\"M14.6 6.2 17.4 3.4a4.4 4.4 0 0 1 3.2 3.2l-2.8 2.8\"/></svg></span><h3>Manutenção</h3><p>Suporte depois do lançamento.</p><ul><li>Correções</li><li>Atualizações</li></ul></div>",
+      "css": ".ds-card{max-width:340px;padding:1.6rem 1.6rem 1.7rem;border-radius:22px;border:1px solid rgba(150,255,214,.09);background:rgba(255,255,255,.012);color:#eefaf5;font-family:'Geist Variable',ui-sans-serif,sans-serif;transition:border-color .3s,background-color .3s}.ds-card:hover{border-color:rgba(150,255,214,.18);background:rgba(255,255,255,.025)}.ds-well{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#10d98a;background:rgba(16,217,138,.08);box-shadow:inset 0 0 0 1px rgba(16,217,138,.25)}.ds-card h3{margin:1rem 0 0;font-family:'Montserrat Variable',ui-sans-serif,sans-serif;font-size:1.2rem;font-weight:650;letter-spacing:-.02em}.ds-card p{margin:.45rem 0 0;color:#9cb4ab;font-size:.97rem}.ds-card ul{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.45rem;font-size:.92rem}.ds-card li{position:relative;padding-left:1rem}.ds-card li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#10d98a}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Deep translucent field with emerald focus halo.",
+      "html": "<label class=\"ds-field\"><span>Nome</span><input class=\"ds-input\" placeholder=\"Seu nome\"></label>",
+      "css": ".ds-field{display:grid;gap:.5rem;max-width:360px;font-family:'Geist Variable',ui-sans-serif,sans-serif;color:#eefaf5}.ds-field span{font-size:.92rem;font-weight:600}.ds-input{min-height:50px;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(150,255,214,.18);background:rgba(3,8,7,.6);color:#eefaf5;font:inherit;font-size:1rem;caret-color:#10d98a;transition:border-color .2s,box-shadow .2s,background-color .2s}.ds-input::placeholder{color:#6f8780}.ds-input:hover{border-color:rgba(150,255,214,.3)}.ds-input:focus{outline:none;border-color:#10d98a;box-shadow:0 0 0 4px rgba(16,217,138,.16);background:rgba(3,8,7,.85)}"
+    },
+    {
+      "name": "Choice Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Radio chips in the quote form; checked is emerald-tinted.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"t\" checked><span>App mobile</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"t\"><span>Aplicação web</span></label></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:.6rem;font-family:'Geist Variable',ui-sans-serif,sans-serif}.ds-chip input{position:absolute;opacity:0;pointer-events:none}.ds-chip span{display:inline-flex;align-items:center;height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid rgba(150,255,214,.18);background:rgba(3,8,7,.5);color:#eefaf5;font-size:.95rem;font-weight:500;cursor:pointer;transition:border-color .2s,background-color .2s}.ds-chip span:hover{border-color:rgba(150,255,214,.35)}.ds-chip input:checked+span{border-color:#10d98a;background:rgba(16,217,138,.14)}.ds-chip input:focus-visible+span{outline:2px solid #22d3ee;outline-offset:3px}"
+    },
+    {
+      "name": "Platform Chip",
+      "kind": "chip",
+      "refersTo": "platform-chip",
+      "description": "Passive frosted pill naming a platform (Web / iOS / Android).",
+      "html": "<ul class=\"ds-plat\"><li><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12.5\" rx=\"2.2\"/><path d=\"M8.5 20.5h7M12 16.5v4\"/></svg>Web</li><li>iOS</li><li>Android</li></ul>",
+      "css": ".ds-plat{display:flex;gap:.75rem;list-style:none;margin:0;padding:0;font-family:'Geist Variable',ui-sans-serif,sans-serif}.ds-plat li{display:inline-flex;align-items:center;gap:.5rem;height:38px;padding:0 1rem;border-radius:999px;border:1px solid rgba(150,255,214,.18);background:rgba(6,10,9,.6);backdrop-filter:blur(8px);color:#eefaf5;font-weight:600;font-size:.92rem}"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "custom",
+      "refersTo": "faq-toggle",
+      "description": "details/summary row with circular plus that becomes an emerald minus.",
+      "html": "<details class=\"ds-faq\" open><summary>Quanto custa um app?<i></i></summary><p>Depende do escopo; o orçamento é sem compromisso.</p></details>",
+      "css": ".ds-faq{max-width:560px;border-block:1px solid rgba(150,255,214,.09);color:#eefaf5;font-family:'Geist Variable',ui-sans-serif,sans-serif}.ds-faq summary{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.3rem 0;cursor:pointer;list-style:none;font-family:'Montserrat Variable',ui-sans-serif,sans-serif;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;transition:color .2s}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary:hover{color:#10d98a}.ds-faq summary:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}.ds-faq i{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(150,255,214,.18);transition:background-color .3s,border-color .3s}.ds-faq i::before,.ds-faq i::after{content:'';position:absolute;left:50%;top:50%;width:11px;height:1.75px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%)}.ds-faq i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s cubic-bezier(.16,1,.3,1)}.ds-faq[open] i{background:#10d98a;border-color:#10d98a;color:#03140d}.ds-faq[open] i::after{transform:translate(-50%,-50%) rotate(0)}.ds-faq p{margin:0;padding:0 3rem 1.4rem 0;color:#9cb4ab}"
+    },
+    {
+      "name": "Tech Tile",
+      "kind": "custom",
+      "refersTo": "tech-tile",
+      "description": "Marquee tile: outlined, glyph lights emerald on hover.",
+      "html": "<span class=\"ds-tech\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>React</span>",
+      "css": ".ds-tech{display:inline-flex;align-items:center;gap:.65rem;height:54px;padding:0 1.3rem;border-radius:14px;border:1px solid rgba(150,255,214,.09);background:rgba(255,255,255,.02);font-family:'Montserrat Variable',ui-sans-serif,sans-serif;font-weight:600;font-size:1rem;color:#eefaf5;transition:border-color .3s}.ds-tech svg{color:#9cb4ab;transition:color .3s}.ds-tech:hover{border-color:rgba(150,255,214,.18)}.ds-tech:hover svg{color:#10d98a}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Fixed bar, frosted when scrolled: lockup, centered links, small primary CTA.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-logo\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 100 100\"><defs><linearGradient id=\"dsg\" x1=\"0\" y1=\"0\" x2=\"100\" y2=\"100\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#10D98A\"/><stop offset=\"1\" stop-color=\"#22D3EE\"/></linearGradient></defs><rect width=\"100\" height=\"100\" rx=\"27\" fill=\"url(#dsg)\"/><g fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 32 L30.2 62.6 Q31.8 67 36.4 67 L51.5 67 A8.5 8.5 0 0 0 51.5 50 L44.5 50 A8.5 8.5 0 0 1 44.5 33 L71.5 33 A8.5 8.5 0 0 1 71.5 50 L64 50\"/><path d=\"M68.5 52.5 L80.5 67\"/></g></svg>Tech</span><nav><a href=\"#\">Serviços</a><a href=\"#\">Projetos</a><a href=\"#\">Dúvidas</a></nav><a class=\"ds-nav-cta\" href=\"#\">Pedir orçamento</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:2rem;height:76px;padding:0 1.25rem;background:rgba(6,10,9,.72);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(150,255,214,.09);color:#eefaf5}.ds-logo{display:inline-flex;align-items:center;gap:.65rem;font-family:'Montserrat Variable',ui-sans-serif,sans-serif;font-weight:700;font-size:1.4rem;letter-spacing:-.035em}.ds-logo svg{filter:drop-shadow(0 6px 18px rgba(16,217,138,.28))}.ds-nav nav{flex:1;display:flex;justify-content:center;gap:2.2rem}.ds-nav nav a{font-family:'Montserrat Variable',ui-sans-serif,sans-serif;font-weight:550;font-size:.97rem;color:#eefaf5;text-decoration:none}.ds-nav nav a:focus-visible,.ds-nav-cta:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}.ds-nav-cta{display:inline-flex;align-items:center;height:42px;padding:0 1.15rem;border-radius:12px;background:#10d98a;color:#03140d;font-family:'Montserrat Variable',ui-sans-serif,sans-serif;font-weight:650;font-size:.925rem;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(3,20,13,.18),0 6px 20px -8px rgba(16,217,138,.6);transition:background-color .25s,transform .35s cubic-bezier(.16,1,.3,1)}.ds-nav-cta:hover{background:#34e6a0;transform:translateY(-1px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Emerald Horizon",
+    "overview": "A near-black, green-tinted night in which the only light comes from the work itself. Emerald is the one chromatic voice: it fills the action you should take, ticks the facts, marks the selected state and glows under the product objects. Teal is its partner in light, never in chrome fills: it appears as the far end of glows, as the focus outline and as accent tiles inside device mockups. Everything else is dark glass with 1px mint hairlines. The page is the category standard for developer studios (dark ground, colored glow, device mockups), executed to the Raycast quality bar; the craft is in restraint on surfaces and precision in light.\n\nDensity is calm but information-rich, with tight vertical rhythm. The hero is centered; every other section is left-aligned, either as a headline-plus-lede head over content, or as a split (sticky head on the left, hairline-ruled list on the right). Persuasion comes from demonstration without invention: the hero shows an abstract web window whose six wireframe blocks rearrange themselves across three layouts, flanked by an Android phone and an iPhone drawn in each platform's own grammar. No mockup shows a fake product, fake data or fake numbers; it is structure in motion.\n\nType is Montserrat Variable for everything that speaks (headings, buttons, nav, questions, tiles), set heavy and tightly tracked, over Geist Variable for everything read in sentences. Icons are authored monoline (24px grid, 1.75 stroke, round caps); third-party technology and platform marks come from simple-icons as single-color glyphs.",
+    "keyCharacteristics": [
+      "Dark, green-tinted ground; emerald is the only chromatic accent in chrome, teal is reserved for light and focus.",
+      "Solid emerald primary action with an inset highlight and an emerald under-glow; the gradient is decorative only.",
+      "Dark glass panels with 1px mint hairlines and a top inner highlight; outline cards for secondary groupings.",
+      "Glow is atmospheric: colored, blurred, and placed behind or under the product objects.",
+      "Device mockups are a scoped sub-system with their own miniature scale, radii and hardware colors.",
+      "Content arrives by a soft scroll reveal (rise, fade, de-blur); every motion degrades to its final state."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Emerald is the only chromatic fill in the site's own chrome. Teal is light (glow, focus, link underline), not a surface. No third hue enters the chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Solid Action Rule",
+        "body": "Primary buttons are solid emerald with Deep Ink text. Gradient-filled buttons are retired by user decision; the gradient lives only in decoration (process line, monogram, horizon).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Dark Rule",
+        "body": "Neutrals carry the green tint (ground `#060a09`, hairlines in `rgba(150,255,214,…)`). Pure grey or pure black is off-system, except as scoped mockup hardware.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hardware Scope Rule",
+        "body": "Traffic-light dots, bezel metals and cutout black are device hardware. They live inside mockups only and are never borrowed for UI states, badges or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Display-Speaks Rule",
+        "body": "Montserrat is for headings, buttons, nav, questions, tiles and numeric nodes. Geist is for everything a visitor reads in sentences.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Head Rule",
+        "body": "A section head is a headline plus a lede, nothing above it. No uppercase kicker or eyebrow labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light-Source Rule",
+        "body": "Every glow has a visible source: an aura, the horizon, or the lit object itself. Glow never floats free on text or on plain cards.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Grain Rule",
+        "body": "Large gradient auras carry a masked fractal-noise overlay (opacity 0.14, overlay blend) to prevent banding.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** fill primary actions with solid Signal Emerald, Deep Ink text, the inset highlight/shade and the emerald under-glow; brighten to Emerald Lift on hover.",
+      "**Do** keep the Brand Gradient for decoration only: the process line, the monogram, the horizon.",
+      "**Do** build primary surfaces as dark glass (panel gradient, 1px Mint Hairline, top inner highlight, long soft drop) and secondary groupings as flat outline cards.",
+      "**Do** give every glow a source (aura, horizon, or the lit object) and add grain to large gradient fields.",
+      "**Do** draw mockups as abstract structure in motion (skeleton bars, wireframe blocks), in each platform's real grammar: Dynamic Island, large title and tab bar for iOS; punch-hole, top app bar, FAB and pill nav indicator for Android.",
+      "**Do** keep mockup radii, miniature sizes and hardware colors inside the mockup sub-system.",
+      "**Do** keep Web, iOS and Android as equal halves wherever the offer is shown.",
+      "**Do** draw new icons on the 24px grid with a 1.75 stroke and round caps, inline, in `currentColor`; use simple-icons only for third-party technology and platform marks, in a single color.",
+      "**Do** use the expo-out curve and make every animation degrade to its final state under reduced motion and `?estatico`.",
+      "**Do** keep controls at least 44px tall with a visible teal focus-visible outline.",
+      "**Do** mark missing project imagery as an explicit placeholder (the monogram on a faint 48px grid with \"Print do projeto\") until real screenshots exist."
+    ],
+    "donts": [
+      "**Don't** fill buttons with the gradient.",
+      "**Don't** invent commercial claims: no metrics, client logos, testimonials, prices or team size that were not supplied, and no fake product screens or fake data inside mockups.",
+      "**Don't** introduce another accent hue in the site chrome, or use teal as a chrome fill.",
+      "**Don't** borrow traffic-light colors, bezel metals or pure black outside device mockups.",
+      "**Don't** put white text on emerald.",
+      "**Don't** use hard offset shadows, flat untinted grey surfaces, or pure black panels.",
+      "**Don't** use icon fonts, emoji, or multicolor brand logos.",
+      "**Don't** add small uppercase kicker or eyebrow labels above section headlines.",
+      "**Don't** repeat \"VSR\" next to the monogram; the lockup is monogram plus \"Tech\".",
+      "**Don't** let glow wash behind body text. Auras sit under product objects and fade before copy."
+    ]
+  }
+}

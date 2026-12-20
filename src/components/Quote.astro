@@ -1,0 +1,411 @@
+---
+import Icon from './Icon.astro';
+import { FORM_ENDPOINT, SITE } from '../config';
+import { useT } from '../i18n/ui';
+const { t } = useT(Astro);
+const q = t.quote;
+const tipos = q.type.options;
+---
+<section class="section quote" id="contato" aria-labelledby="contato-title">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="container grid">
+    <div class="intro" data-reveal>
+      <h2 id="contato-title">{q.title}</h2>
+      <p>{q.lede}</p>
+      <h3 class="next-title">{q.nextTitle}</h3>
+      <ol class="next">
+        {q.next.map((item) => <li><span>{item}</span></li>)}
+      </ol>
+      {SITE.email && (
+        <p class="direct">
+          {q.direct}<br />
+          <a href={`mailto:${SITE.email}`}><Icon name="mail" size={18} /> {SITE.email}</a>
+        </p>
+      )}
+    </div>
+
+    <form class="form panel" data-reveal style="--d:1" data-form data-endpoint={FORM_ENDPOINT} data-email={SITE.email} data-i18n={JSON.stringify(q.script)} novalidate>
+      <div class="row two">
+        <label class="field">
+          <span>{q.name.label} <em aria-hidden="true">*</em></span>
+          <input name="nome" type="text" autocomplete="name" required placeholder={q.name.placeholder} />
+          <small class="err" data-err="nome">{q.name.error}</small>
+        </label>
+        <label class="field">
+          <span>{q.email.label} <em aria-hidden="true">*</em></span>
+          <input name="email" type="email" autocomplete="email" required placeholder={q.email.placeholder} />
+          <small class="err" data-err="email">{q.email.error}</small>
+        </label>
+      </div>
+      <div class="row two">
+        <label class="field">
+          <span>{q.phone.label} <i>{q.optional}</i></span>
+          <input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder={q.phone.placeholder} />
+        </label>
+        <label class="field">
+          <span>{q.company.label} <i>{q.optional}</i></span>
+          <input name="empresa" type="text" autocomplete="organization" placeholder={q.company.placeholder} />
+        </label>
+      </div>
+
+      <fieldset class="field">
+        <legend>{q.type.label} <em aria-hidden="true">*</em></legend>
+        <div class="chips">
+          {tipos.map((t, i) => (
+            <label class="chip">
+              <input type="radio" name="tipo" value={t} required={i === 0} />
+              <span>{t}</span>
+            </label>
+          ))}
+        </div>
+        <small class="err" data-err="tipo">{q.type.error}</small>
+      </fieldset>
+
+      <label class="field">
+        <span>{q.about.label} <em aria-hidden="true">*</em></span>
+        <textarea name="descricao" rows="5" required minlength="20" placeholder={q.about.placeholder}></textarea>
+        <small class="err" data-err="descricao">{q.about.error}</small>
+      </label>
+
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+
+      <div class="submit">
+        <button class="btn btn-primary" type="submit" data-submit>
+          <span data-label>{q.submit}</span> <Icon name="arrow" />
+        </button>
+        <p class="status" role="status" aria-live="polite" data-status></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .quote {
+    overflow: hidden;
+  }
+  .glow {
+    position: absolute;
+    inset: 20% -20% -30% 20%;
+    background:
+      radial-gradient(40% 45% at 60% 50%, rgba(16, 217, 138, 0.18), transparent 70%),
+      radial-gradient(35% 40% at 85% 70%, rgba(34, 211, 238, 0.14), transparent 70%);
+    pointer-events: none;
+  }
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+  .intro {
+    position: sticky;
+    top: 7rem;
+  }
+  .intro h2 {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-weight: 700;
+  }
+  .intro > p {
+    margin-top: 1.2rem;
+    color: var(--muted);
+    font-size: 1.12rem;
+    max-width: 30rem;
+  }
+  .next-title {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--faint);
+  }
+  .next {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+    counter-reset: next;
+  }
+  .next li {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    align-items: baseline;
+    counter-increment: next;
+    font-weight: 500;
+  }
+  .next li::before {
+    content: counter(next);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--emerald);
+  }
+  .direct {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .direct a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .form {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    display: grid;
+    gap: 1.35rem;
+  }
+  .row.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .field > span,
+  legend {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+    padding: 0;
+    margin-bottom: 0.5rem;
+  }
+  .field > span {
+    margin-bottom: 0;
+  }
+  em {
+    color: var(--emerald);
+    font-style: normal;
+  }
+  .field i {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--faint);
+  }
+  input:not([type='radio']),
+  textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: rgba(3, 8, 7, 0.6);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.5;
+  }
+  ::placeholder {
+    color: var(--faint);
+  }
+  input:not([type='radio']):hover,
+  textarea:hover {
+    border-color: rgba(150, 255, 214, 0.3);
+  }
+  input:not([type='radio']):focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 4px rgba(16, 217, 138, 0.16);
+    background: rgba(3, 8, 7, 0.85);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: rgba(3, 8, 7, 0.5);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  }
+  .chip span:hover {
+    border-color: rgba(150, 255, 214, 0.35);
+  }
+  .chip input:checked + span {
+    border-color: var(--emerald);
+    background: rgba(16, 217, 138, 0.14);
+    color: var(--text);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+  .err {
+    display: none;
+    color: #ff9b8f;
+    font-size: 0.8rem;
+  }
+  .field.invalid .err {
+    display: block;
+  }
+  .field.invalid input,
+  .field.invalid textarea,
+  .field.invalid .chip span {
+    border-color: #ff7b6b;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 0.4rem;
+  }
+  .status {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .status.ok {
+    color: #7ff0bf;
+  }
+  .status.bad {
+    color: #ff9b8f;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .intro {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .row.two {
+      grid-template-columns: 1fr;
+    }
+    .submit .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
+  const status = form.querySelector<HTMLElement>('[data-status]')!;
+  const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+  const label = form.querySelector<HTMLElement>('[data-label]')!;
+  const endpoint = form.dataset.endpoint || '';
+  const email = form.dataset.email || '';
+  const txt = JSON.parse(form.dataset.i18n || '{}');
+  const submitLabel = label.textContent || '';
+
+  const setInvalid = (name: string, bad: boolean) => {
+    const err = form.querySelector(`[data-err="${name}"]`);
+    err?.closest('.field')?.classList.toggle('invalid', bad);
+  };
+
+  const validate = () => {
+    const d = new FormData(form);
+    const checks: Record<string, boolean> = {
+      nome: String(d.get('nome') || '').trim().length > 1,
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.get('email') || '').trim()),
+      tipo: !!d.get('tipo'),
+      descricao: String(d.get('descricao') || '').trim().length >= 20,
+    };
+    Object.entries(checks).forEach(([k, ok]) => setInvalid(k, !ok));
+    const first = Object.entries(checks).find(([, ok]) => !ok);
+    if (first) {
+      const el = form.querySelector<HTMLElement>(`[name="${first[0]}"]`);
+      el?.focus();
+    }
+    return !first;
+  };
+
+  form.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name) setInvalid(t.name, false);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.className = 'status';
+    status.textContent = '';
+    if (!validate()) {
+      status.className = 'status bad';
+      status.textContent = txt.review;
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data._gotcha) return;
+
+    if (!endpoint && !email) {
+      status.className = 'status bad';
+      status.textContent = txt.notConfigured;
+      return;
+    }
+
+    if (!endpoint) {
+      // Sem endpoint configurado: abre o e-mail do visitante já preenchido.
+      const f = txt.fields;
+      const body = [
+        `${f.nome}: ${data.nome}`,
+        `${f.email}: ${data.email}`,
+        data.whatsapp && `${f.whatsapp}: ${data.whatsapp}`,
+        data.empresa && `${f.empresa}: ${data.empresa}`,
+        `${f.tipo}: ${data.tipo}`,
+        '',
+        String(data.descricao),
+      ]
+        .filter((l) => l !== undefined && l !== '')
+        .join('\n');
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(`${txt.subject} — ${data.nome}`)}&body=${encodeURIComponent(body)}`;
+      status.className = 'status ok';
+      status.textContent = txt.mailOpened;
+      return;
+    }
+
+    btn.disabled = true;
+    label.textContent = txt.sending;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.className = 'status ok';
+      status.textContent = txt.sent;
+    } catch {
+      status.className = 'status bad';
+      status.textContent = `${txt.failed}${email ? ` ${txt.orWrite} ${email}.` : ''}`;
+    } finally {
+      btn.disabled = false;
+      label.textContent = submitLabel;
+    }
+  });
+</script>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+import Projects from './Projects.astro';
+import Process from './Process.astro';
+import Quote from './Quote.astro';
+import TechMarquee from './TechMarquee.astro';
+import Audience from './Audience.astro';
+import Faq from './Faq.astro';
+import Footer from './Footer.astro';
+---
+<Base>
+  <Fragment slot="contract" set:html={`<!--
+THESIS: VSRTech's offer, web and mobile apps built end to end, shown as an adaptive web window that rearranges itself between an Android phone and an iPhone; no invented product, structure in motion instead.
+OWN-WORLD: near-black green-tinted ground #060A09, emerald #10D98A into teal #22D3EE glow, solid emerald actions, dark glass panels with 1px mint hairlines, Montserrat display + Geist body, VSR monoline monogram in a gradient squircle.
+STORY: visitor sees what VSRTech builds (web + mobile), the services, real delivered projects, a five-step process, then sends a quote request.
+FIRST VIEWPORT: centered headline and sub, solid emerald 'Pedir orcamento' + ghost 'Conhecer os servicos', three confirmed differentials, abstract self-rearranging web window flanked by Android (left) and iPhone (right) on a horizon of emerald light, then Web/iOS/Android chips.
+FORM: category standard, chosen by the user (canon) over the rolled direction; comp B recolored esmeralda + logo-2 approved by the user in chat (decision pages closed unanswered); concept-seed key 82ec38b5.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->`} />
+  <Nav />
+  <main id="conteudo">
+    <Hero />
+    <Services />
+    <Audience />
+    <Projects />
+    <TechMarquee />
+    <Process />
+    <Faq />
+    <Quote />
+  </main>
+  <Footer />
+</Base>
