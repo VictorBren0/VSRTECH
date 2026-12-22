@@ -26,11 +26,6 @@ const { t } = useT(Astro);
          antes de a cena carregar e fica no lugar dela se não houver WebGL. -->
     <div class="orbit" data-orbit aria-hidden="true">
       <div class="poster">
-        <svg viewBox="0 0 600 600" fill="none" stroke="#8fe9c8" stroke-opacity="0.3">
-          <ellipse cx="300" cy="300" rx="236" ry="112" transform="rotate(24 300 300)" />
-          <ellipse cx="300" cy="300" rx="236" ry="112" transform="rotate(-6 300 300)" />
-          <ellipse cx="300" cy="300" rx="236" ry="112" transform="rotate(-32 300 300)" />
-        </svg>
         <Monogram size={150} />
       </div>
       <HeroOrbit client:load />
@@ -72,7 +67,7 @@ const { t } = useT(Astro);
     min-height: min(43rem, calc(100svh - 11rem));
   }
   h1 {
-    font-size: clamp(2.75rem, 5.6vw, 5rem);
+    font-size: clamp(2.75rem, 5vw, 4.4rem);
     line-height: 1;
     letter-spacing: -0.04em;
     --base: 80ms;
@@ -88,6 +83,15 @@ const { t } = useT(Astro);
     color: var(--muted);
     font-size: clamp(1.075rem, 1.4vw, 1.25rem);
     line-height: 1.5;
+  }
+  /* deixa livre a faixa por onde os aparelhos passam */
+  @media (min-width: 961px) {
+    h1 {
+      max-width: 8.2em;
+    }
+    .lede {
+      max-width: min(33rem, 82%);
+    }
   }
   .actions {
     display: flex;
@@ -118,7 +122,7 @@ const { t } = useT(Astro);
     position: relative;
     aspect-ratio: 1;
     width: 122%;
-    margin-left: -5%;
+    margin-left: -2%;
     justify-self: center;
   }
   .poster {

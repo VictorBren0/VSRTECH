@@ -58,10 +58,12 @@ const steps = t.process.steps;
     transform-origin: left;
   }
   .num {
-    font-family: var(--font-accent);
-    font-style: italic;
-    font-size: clamp(2.25rem, 3.6vw, 3rem);
-    line-height: 1;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    font-variant-numeric: tabular-nums;
     color: var(--emerald);
     transition: color 0.5s;
   }

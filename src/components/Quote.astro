@@ -11,17 +11,7 @@ const tipos = q.type.options;
   <div class="glow" aria-hidden="true"></div>
   <div class="container grid">
     <div class="intro">
-      <div class="mini" data-play aria-hidden="true">
-        <svg viewBox="0 0 120 120" fill="none">
-          {[0, 60, 120].map((r, i) => (
-            <g transform={`rotate(${r} 60 60)`}>
-              <ellipse cx="60" cy="60" rx="54" ry="20" stroke="rgba(150,255,214,.24)" />
-              <circle r="3.5" fill={i === 1 ? '#22d3ee' : '#10d98a'} style={`--n:${i}`} />
-            </g>
-          ))}
-        </svg>
-        <Monogram size={38} />
-      </div>
+      <div class="mark" aria-hidden="true"><Monogram size={48} /></div>
       <h2 id="contato-title" data-split set:html={rich(q.title)} />
       <p>{q.lede}</p>
       <h3 class="next-title">{q.nextTitle}</h3>
@@ -117,26 +107,8 @@ const tipos = q.type.options;
   .intro h2 {
     font-size: clamp(2.25rem, 4.6vw, 3.6rem);
   }
-  .mini {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 112px;
-    height: 112px;
-    margin: 0 0 1.5rem -0.75rem;
-  }
-  .mini > :global(*) {
-    grid-area: 1 / 1;
-  }
-  .mini circle {
-    offset-path: path('M114 60 A54 20 0 1 1 6 60 A54 20 0 1 1 114 60');
-    animation: mini 7s linear infinite;
-    animation-delay: calc(var(--n) * -2.6s);
-  }
-  @keyframes mini {
-    to {
-      offset-distance: 100%;
-    }
+  .mark {
+    margin-bottom: 1.5rem;
   }
   .intro > p {
     margin-top: 1.2rem;

@@ -33,7 +33,7 @@ colors:
 typography:
   display:
     fontFamily: "'Geist Variable', ui-sans-serif, sans-serif"
-    fontSize: "clamp(2.75rem, 5.6vw, 5rem)"
+    fontSize: "clamp(2.75rem, 5vw, 4.4rem)"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.04em"
@@ -43,15 +43,6 @@ typography:
     fontWeight: 600
     lineHeight: 1.06
     letterSpacing: "-0.035em"
-  accent:
-    fontFamily: "'Instrument Serif', ui-serif, Georgia, serif"
-    fontSize: "1.1em"
-    fontWeight: 400
-    letterSpacing: "-0.02em"
-  numeral:
-    fontFamily: "'Instrument Serif', ui-serif, Georgia, serif"
-    fontSize: "clamp(2.25rem, 3.6vw, 3rem)"
-    fontWeight: 400
   step-title:
     fontFamily: "'Geist Variable', ui-sans-serif, sans-serif"
     fontSize: "clamp(1.5rem, 2.8vw, 2.15rem)"
@@ -207,7 +198,7 @@ A near-black, green-tinted night lit by one object: the VSR monogram in real 3D,
 
 **Key characteristics**
 - Dark, green-tinted ground. Emerald is the accent; teal is its partner in light.
-- Every title carries one lit phrase in Instrument Serif italic; the rest is Geist, tight and heavy.
+- Everything is set in Geist, tight and heavy in titles. Every title carries one lit phrase in the green text gradient.
 - Pale mint pill as the primary action, glowing emerald underneath.
 - Each service has its own moving illustration. Nothing shows a fake product or fake data.
 - Light reacts: it follows the cursor, runs around key borders and lights the process steps on scroll.
@@ -231,7 +222,7 @@ A near-black, green-tinted night lit by one object: the VSR monogram in real 3D,
 ## Typography
 
 - **Geist Variable** speaks and reads: headings at 600 with -0.035 to -0.04em tracking, body at 400.
-- **Instrument Serif Italic** is the accent: the lit phrase in titles (1.1em of the title) and the process numerals. Never for body, buttons or labels.
+- **No second typeface.** The lit phrase differs by color only (user decision, 2026-12-22).
 - In `src/i18n/ui.ts` the lit phrase is written between asterisks, `'Projetos *entregues*'`, and rendered by `rich()`. One per title.
 - **The Plain Head Rule.** A section head is a headline plus a lede. No uppercase kicker above it.
 
@@ -259,7 +250,7 @@ Depth comes from light: tonal gradient, 1px mint hairline, 1px inner highlight o
 ## Components
 
 - **Buttons:** 54px pill (small 42px). Primary is Mist with Deep Ink text; ghost is a strong hairline on 2% white. They lean toward the cursor and press to 0.97.
-- **Orbit** (`src/components/hero3d/`): React Three Fiber, loaded after the page. Three rings, one turn every 30s, chips that follow each device and fade when it passes behind. It pauses off screen. A static SVG shows until it is ready and stays if WebGL is missing.
+- **Orbit** (`src/components/hero3d/`): React Three Fiber, loaded after the page. Devices make one turn every 30s, with no visible rings (user decision, 2026-12-22), and chips that follow each device and fade when it passes behind. It pauses off screen. A static SVG shows until it is ready and stays if WebGL is missing.
 - **Service features:** a browser frame that resizes through desktop, tablet and phone; an iOS and an Android phone side by side.
 - **Service glyphs:** a bezier curve being drawn (design), an app rising into the store grid (publishing), a version cycle (maintenance).
 - **Projects:** panel with a 16:10 shot that tilts under the cursor. Until real screenshots exist, frames match the project's platforms and read "Print do projeto".
@@ -279,5 +270,6 @@ Depth comes from light: tonal gradient, 1px mint hairline, 1px inner highlight o
 - **Do** give new sections one lit phrase and at most one moving object.
 - **Don't** invent metrics, testimonials, client logos, prices or product screens.
 - **Don't** fill buttons with a gradient, put white text on emerald, or add a third accent hue.
+- **Don't** draw orbit rings or atom shapes around the logo.
 - **Don't** add a wordmark next to the monogram.
 - **Don't** scale the orbit's wrapper with CSS: the canvas would measure the wrong size.

@@ -286,24 +286,11 @@ function Orbits({ still, chips }: { still: boolean; chips: Chips }) {
     <>
       {ORBITS.map((o, i) => (
         <group key={o.kind}>
-          <mesh rotation={o.tilt}>
-            <Ring />
-          </mesh>
           <group ref={(g) => { devices.current[i] = g; }}>
             <Device kind={o.kind} size={o.size} />
           </group>
         </group>
       ))}
-    </>
-  );
-}
-
-function Ring() {
-  const geo = useMemo(() => new THREE.TorusGeometry(RADIUS, 0.0075, 6, 180).rotateX(Math.PI / 2), []);
-  return (
-    <>
-      <primitive object={geo} attach="geometry" />
-      <meshBasicMaterial color="#8fe9c8" transparent opacity={0.34} toneMapped={false} />
     </>
   );
 }

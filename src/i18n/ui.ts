@@ -1,6 +1,6 @@
 // Textos do site em português (padrão), inglês e espanhol.
 // Para mudar uma frase, edite aqui nos três idiomas.
-// Nos títulos, o trecho entre *asteriscos* sai em itálico colorido.
+// Nos títulos, o trecho entre *asteriscos* sai em verde.
 
 export const languages = { pt: 'Português', en: 'English', es: 'Español' } as const;
 export type Lang = keyof typeof languages;

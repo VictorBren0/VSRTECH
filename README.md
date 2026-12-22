@@ -4,7 +4,7 @@ Site estático em [Astro](https://astro.build). Página única: topo com o logo 
 
 O React só entra na cena 3D do topo (`src/components/hero3d/`, com Three.js), carregada depois da página. O resto é HTML estático, com as animações em `src/scripts/motion.ts`.
 
-Idiomas: português em `/`, inglês em `/en/` e espanhol em `/es/`. Todos os textos ficam em `src/i18n/ui.ts`; para mudar uma frase, edite nos três idiomas. Nos títulos, o trecho entre `*asteriscos*` sai em itálico colorido. O seletor PT / EN / ES fica no menu.
+Idiomas: português em `/`, inglês em `/en/` e espanhol em `/es/`. Todos os textos ficam em `src/i18n/ui.ts`; para mudar uma frase, edite nos três idiomas. Nos títulos, o trecho entre `*asteriscos*` sai em verde. O seletor PT / EN / ES fica no menu.
 
 Dica: abra `http://localhost:4321/?estatico` para ver a página sem as animações de entrada (útil para tirar prints).
 
@@ -58,6 +58,6 @@ Arquivos do logo em `marca/`:
 | `vsrtech-logo-fundo-escuro.png` / `-fundo-claro.png` | Versão horizontal antiga (monograma + "Tech"); o site usa só o monograma |
 | `vsrtech-icone-1024.png` / `-512.png` | Ícone de app e redes sociais |
 
-Cores: esmeralda `#10D98A`, turquesa `#22D3EE`, fundo `#060A09`. Fontes: Geist (títulos e textos) e Instrument Serif itálico (destaques).
+Cores: esmeralda `#10D98A`, turquesa `#22D3EE`, fundo `#060A09`. Fonte: Geist (títulos e textos).
 
 As propostas de design e logo geradas durante a criação ficam em `.impeccable/`.
