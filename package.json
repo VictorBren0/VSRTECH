@@ -9,9 +9,19 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.11",
     "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
     "astro": "^7.5.2",
-    "simple-icons": "^16.41.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.41.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0"
   }
 }

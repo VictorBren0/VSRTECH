@@ -1,7 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { FORM_ENDPOINT, SITE } from '../config';
-import { useT } from '../i18n/ui';
+import { useT, rich } from '../i18n/ui';
+import Monogram from './Monogram.astro';
 const { t } = useT(Astro);
 const q = t.quote;
 const tipos = q.type.options;
@@ -9,8 +10,19 @@ const tipos = q.type.options;
 <section class="section quote" id="contato" aria-labelledby="contato-title">
   <div class="glow" aria-hidden="true"></div>
   <div class="container grid">
-    <div class="intro" data-reveal>
-      <h2 id="contato-title">{q.title}</h2>
+    <div class="intro">
+      <div class="mini" data-play aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none">
+          {[0, 60, 120].map((r, i) => (
+            <g transform={`rotate(${r} 60 60)`}>
+              <ellipse cx="60" cy="60" rx="54" ry="20" stroke="rgba(150,255,214,.24)" />
+              <circle r="3.5" fill={i === 1 ? '#22d3ee' : '#10d98a'} style={`--n:${i}`} />
+            </g>
+          ))}
+        </svg>
+        <Monogram size={38} />
+      </div>
+      <h2 id="contato-title" data-split set:html={rich(q.title)} />
       <p>{q.lede}</p>
       <h3 class="next-title">{q.nextTitle}</h3>
       <ol class="next">
@@ -24,7 +36,7 @@ const tipos = q.type.options;
       )}
     </div>
 
-    <form class="form panel" data-reveal style="--d:1" data-form data-endpoint={FORM_ENDPOINT} data-email={SITE.email} data-i18n={JSON.stringify(q.script)} novalidate>
+    <form class="form panel beam" data-reveal style="--d:1" data-form data-endpoint={FORM_ENDPOINT} data-email={SITE.email} data-i18n={JSON.stringify(q.script)} novalidate>
       <div class="row two">
         <label class="field">
           <span>{q.name.label} <em aria-hidden="true">*</em></span>
@@ -87,7 +99,7 @@ const tipos = q.type.options;
     position: absolute;
     inset: 20% -20% -30% 20%;
     background:
-      radial-gradient(40% 45% at 60% 50%, rgba(16, 217, 138, 0.18), transparent 70%),
+      radial-gradient(40% 45% at 60% 50%, rgba(16, 217, 138, 0.24), transparent 70%),
       radial-gradient(35% 40% at 85% 70%, rgba(34, 211, 238, 0.14), transparent 70%);
     pointer-events: none;
   }
@@ -103,8 +115,28 @@ const tipos = q.type.options;
     top: 7rem;
   }
   .intro h2 {
-    font-size: clamp(2rem, 4.2vw, 3.25rem);
-    font-weight: 700;
+    font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+  }
+  .mini {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    margin: 0 0 1.5rem -0.75rem;
+  }
+  .mini > :global(*) {
+    grid-area: 1 / 1;
+  }
+  .mini circle {
+    offset-path: path('M114 60 A54 20 0 1 1 6 60 A54 20 0 1 1 114 60');
+    animation: mini 7s linear infinite;
+    animation-delay: calc(var(--n) * -2.6s);
+  }
+  @keyframes mini {
+    to {
+      offset-distance: 100%;
+    }
   }
   .intro > p {
     margin-top: 1.2rem;
@@ -159,6 +191,7 @@ const tipos = q.type.options;
   }
 
   .form {
+    position: relative;
     padding: clamp(1.5rem, 3vw, 2.5rem);
     display: grid;
     gap: 1.35rem;
@@ -170,6 +203,7 @@ const tipos = q.type.options;
   }
   .field {
     display: grid;
+    align-content: start;
     gap: 0.5rem;
     margin: 0;
     padding: 0;

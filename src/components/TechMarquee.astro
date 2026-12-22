@@ -25,12 +25,12 @@ const loop = [...techs, ...techs, ...techs];
   <div class="marquee" data-reveal style="--d:1">
     <ul class="track">
       {loop.map((t, i) => (
-        <li aria-hidden={i >= techs.length ? 'true' : undefined}><BrandIcon name={t.icon} size={22} /> {t.name}</li>
+        <li aria-hidden={i >= techs.length ? 'true' : undefined}><BrandIcon name={t.icon} size={30} /> {t.name}</li>
       ))}
     </ul>
     <ul class="track" aria-hidden="true">
       {loop.map((t) => (
-        <li><BrandIcon name={t.icon} size={22} /> {t.name}</li>
+        <li><BrandIcon name={t.icon} size={30} /> {t.name}</li>
       ))}
     </ul>
   </div>
@@ -38,7 +38,7 @@ const loop = [...techs, ...techs, ...techs];
 
 <style>
   .tech {
-    padding-block: clamp(2rem, 3.5vw, 2.75rem);
+    padding-block: clamp(2.25rem, 4vw, 3.25rem);
     border-block: 1px solid var(--line);
     background: var(--bg-2);
   }
@@ -67,8 +67,8 @@ const loop = [...techs, ...techs, ...techs];
   .track {
     flex: none;
     display: flex;
-    gap: 1.25rem;
-    padding: 0 1.25rem 0 0;
+    gap: clamp(2.5rem, 4.5vw, 4rem);
+    padding: 0 clamp(2.5rem, 4.5vw, 4rem) 0 0;
     list-style: none;
     margin: 0;
     animation: scroll 95s linear infinite;
@@ -79,25 +79,20 @@ const loop = [...techs, ...techs, ...techs];
   .track li {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    height: 50px;
-    padding: 0 1.4rem;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.02);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1rem;
+    gap: 0.8rem;
+    font-weight: 500;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    letter-spacing: -0.03em;
     white-space: nowrap;
-    color: var(--text);
-    transition: border-color 0.3s, color 0.3s;
-  }
-  .track li :global(svg) {
     color: var(--muted);
     transition: color 0.3s;
   }
+  .track li :global(svg) {
+    color: var(--faint);
+    transition: color 0.3s;
+  }
   .track li:hover {
-    border-color: var(--line-strong);
+    color: var(--text);
   }
   .track li:hover :global(svg) {
     color: var(--emerald);

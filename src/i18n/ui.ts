@@ -1,5 +1,6 @@
 // Textos do site em português (padrão), inglês e espanhol.
 // Para mudar uma frase, edite aqui nos três idiomas.
+// Nos títulos, o trecho entre *asteriscos* sai em itálico colorido.
 
 export const languages = { pt: 'Português', en: 'English', es: 'Español' } as const;
 export type Lang = keyof typeof languages;
@@ -47,14 +48,14 @@ const pt = {
     cta: 'Pedir orçamento',
   },
   hero: {
-    title: 'Apps web e mobile, do primeiro rascunho à loja.',
+    title: 'Apps web e mobile, *do primeiro rascunho à loja.*',
     lede: 'Desenvolvimento sob medida de aplicações web e aplicativos para iPhone e Android, do design à publicação nas lojas.',
     primary: 'Pedir orçamento',
     secondary: 'Conhecer os serviços',
     trust: ['Orçamento sem compromisso', 'Atendimento direto com quem desenvolve', 'Entregas por etapas'],
   },
   services: {
-    title: 'Do navegador ao bolso do seu cliente.',
+    title: 'Do navegador *ao bolso do seu cliente.*',
     lede: 'Web e mobile com o mesmo cuidado, do desenho das telas ao suporte depois do lançamento.',
     breakpoints: ['Desktop', 'Tablet', 'Celular'],
     web: {
@@ -103,7 +104,7 @@ const pt = {
     ],
   },
   audience: {
-    title: 'Para quem é',
+    title: 'Para *quem é*',
     lede: 'Negócios de todos os tamanhos que precisam de software feito sob medida, e não de um modelo pronto.',
     items: [
       { title: 'Pequenas empresas', text: 'Um app ou sistema para organizar o atendimento, vender pela internet ou tirar tarefas do papel.' },
@@ -112,7 +113,7 @@ const pt = {
     ],
   },
   projects: {
-    title: 'Projetos entregues',
+    title: 'Projetos *entregues*',
     lede: 'Alguns dos produtos que saíram do rascunho e estão no ar.',
     placeholder: 'Print do projeto',
     alt: (name: string) => `Tela do projeto ${name}`,
@@ -124,7 +125,7 @@ const pt = {
     lede: 'Ferramentas maduras, escolhidas conforme o que cada projeto precisa.',
   },
   process: {
-    title: 'Como um projeto acontece',
+    title: 'Como um projeto *acontece*',
     lede: 'Cinco etapas, sempre com você por perto. Nada vai para o código sem a sua aprovação.',
     steps: [
       { t: 'Conversa', d: 'Entendemos o negócio, o público e o problema que o app precisa resolver.' },
@@ -135,7 +136,7 @@ const pt = {
     ],
   },
   faq: {
-    title: 'Perguntas frequentes',
+    title: 'Perguntas *frequentes*',
     lede: 'Não achou sua dúvida? Mande no formulário de orçamento.',
     items: [
       { q: 'Quanto custa desenvolver um app ou sistema?', a: 'Depende do escopo: quantidade de telas, funcionalidades e plataformas. Depois de uma conversa sobre o projeto, você recebe um orçamento sem compromisso.' },
@@ -148,7 +149,7 @@ const pt = {
     ],
   },
   quote: {
-    title: 'Conte sobre o seu projeto',
+    title: 'Conte sobre *o seu projeto*',
     lede: 'Preencha em poucos minutos. Quem lê o seu pedido é quem vai desenvolver, e a resposta chega por e-mail com os próximos passos.',
     nextTitle: 'Depois de enviar',
     next: [
@@ -221,14 +222,14 @@ const en: Dict = {
     cta: 'Get a quote',
   },
   hero: {
-    title: 'Web and mobile apps, from first sketch to the app store.',
+    title: 'Web and mobile apps, *from first sketch to the app store.*',
     lede: 'Custom web applications and iPhone and Android apps, from design to release on the App Store and Google Play.',
     primary: 'Get a quote',
     secondary: 'See our services',
     trust: ['No-obligation quote', 'Talk directly to the developer', 'Delivered in stages'],
   },
   services: {
-    title: "From the browser to your customer's pocket.",
+    title: "From the browser *to your customer's pocket.*",
     lede: 'Web and mobile with the same care, from screen design to support after launch.',
     breakpoints: ['Desktop', 'Tablet', 'Phone'],
     web: {
@@ -276,7 +277,7 @@ const en: Dict = {
     ],
   },
   audience: {
-    title: "Who it's for",
+    title: "Who *it's for*",
     lede: 'Businesses of every size that need software built for them, not an off-the-shelf template.',
     items: [
       { title: 'Small businesses', text: 'An app or system to organize customer service, sell online or move tasks off paper.' },
@@ -285,7 +286,7 @@ const en: Dict = {
     ],
   },
   projects: {
-    title: 'Delivered projects',
+    title: 'Delivered *projects*',
     lede: 'Some of the products that went from sketch to live.',
     placeholder: 'Project screenshot',
     alt: (name: string) => `Screenshot of ${name}`,
@@ -297,7 +298,7 @@ const en: Dict = {
     lede: 'Mature tools, chosen for what each project needs.',
   },
   process: {
-    title: 'How a project works',
+    title: 'How a project *works*',
     lede: 'Five stages, with you close by the whole way. Nothing goes into code without your approval.',
     steps: [
       { t: 'Conversation', d: 'We get to know the business, the audience and the problem the app needs to solve.' },
@@ -308,7 +309,7 @@ const en: Dict = {
     ],
   },
   faq: {
-    title: 'Frequently asked questions',
+    title: 'Frequently asked *questions*',
     lede: "Didn't find your question? Send it through the quote form.",
     items: [
       { q: 'How much does it cost to build an app or system?', a: 'It depends on the scope: number of screens, features and platforms. After a conversation about the project, you get a no-obligation quote.' },
@@ -321,7 +322,7 @@ const en: Dict = {
     ],
   },
   quote: {
-    title: 'Tell us about your project',
+    title: 'Tell us about *your project*',
     lede: 'It takes a few minutes. Your request is read by the person who will build it, and the reply arrives by email with next steps.',
     nextTitle: 'After you send it',
     next: [
@@ -391,14 +392,14 @@ const es: Dict = {
     cta: 'Pedir presupuesto',
   },
   hero: {
-    title: 'Apps web y móviles, del primer boceto a la tienda.',
+    title: 'Apps web y móviles, *del primer boceto a la tienda.*',
     lede: 'Desarrollo a medida de aplicaciones web y apps para iPhone y Android, del diseño a la publicación en las tiendas.',
     primary: 'Pedir presupuesto',
     secondary: 'Ver los servicios',
     trust: ['Presupuesto sin compromiso', 'Trato directo con quien desarrolla', 'Entregas por etapas'],
   },
   services: {
-    title: 'Del navegador al bolsillo de tu cliente.',
+    title: 'Del navegador *al bolsillo de tu cliente.*',
     lede: 'Web y móvil con el mismo cuidado, del diseño de las pantallas al soporte después del lanzamiento.',
     breakpoints: ['Escritorio', 'Tableta', 'Celular'],
     web: {
@@ -446,7 +447,7 @@ const es: Dict = {
     ],
   },
   audience: {
-    title: 'Para quién es',
+    title: 'Para *quién es*',
     lede: 'Negocios de todos los tamaños que necesitan software hecho a medida, y no una plantilla genérica.',
     items: [
       { title: 'Pequeñas empresas', text: 'Una app o sistema para organizar la atención, vender por internet o dejar atrás el papel.' },
@@ -455,7 +456,7 @@ const es: Dict = {
     ],
   },
   projects: {
-    title: 'Proyectos entregados',
+    title: 'Proyectos *entregados*',
     lede: 'Algunos de los productos que salieron del boceto y están en línea.',
     placeholder: 'Captura del proyecto',
     alt: (name: string) => `Pantalla del proyecto ${name}`,
@@ -467,7 +468,7 @@ const es: Dict = {
     lede: 'Herramientas maduras, elegidas según lo que necesita cada proyecto.',
   },
   process: {
-    title: 'Cómo funciona un proyecto',
+    title: 'Cómo funciona *un proyecto*',
     lede: 'Cinco etapas, siempre contigo cerca. Nada pasa al código sin tu aprobación.',
     steps: [
       { t: 'Conversación', d: 'Entendemos el negocio, el público y el problema que la app debe resolver.' },
@@ -478,7 +479,7 @@ const es: Dict = {
     ],
   },
   faq: {
-    title: 'Preguntas frecuentes',
+    title: 'Preguntas *frecuentes*',
     lede: '¿No encontraste tu pregunta? Envíala en el formulario de presupuesto.',
     items: [
       { q: '¿Cuánto cuesta desarrollar una app o sistema?', a: 'Depende del alcance: cantidad de pantallas, funcionalidades y plataformas. Después de una conversación sobre el proyecto, recibes un presupuesto sin compromiso.' },
@@ -491,7 +492,7 @@ const es: Dict = {
     ],
   },
   quote: {
-    title: 'Cuéntanos sobre tu proyecto',
+    title: 'Cuéntanos sobre *tu proyecto*',
     lede: 'Completarlo toma pocos minutos. Tu solicitud la lee quien va a desarrollar, y la respuesta llega por correo con los próximos pasos.',
     nextTitle: 'Después de enviar',
     next: [
@@ -540,4 +541,10 @@ export const ui: Record<Lang, Dict> = { pt, en, es };
 export function useT(astro: { currentLocale?: string }) {
   const lang = getLang(astro.currentLocale);
   return { t: ui[lang], lang };
+}
+
+/** Título com destaque: troca *trecho* por <em>trecho</em>. */
+export function rich(text: string): string {
+  const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return safe.replace(/\*(.+?)\*/g, '<em>$1</em>');
 }

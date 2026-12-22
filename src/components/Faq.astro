@@ -1,13 +1,13 @@
 ---
-import { useT } from '../i18n/ui';
+import { useT, rich } from '../i18n/ui';
 const { t } = useT(Astro);
 const faqs = t.faq.items;
 ---
 <section class="section" id="duvidas" aria-labelledby="duvidas-title">
   <div class="container grid">
-    <div class="section-head" data-reveal>
-      <h2 id="duvidas-title">{t.faq.title}</h2>
-      <p>{t.faq.lede}</p>
+    <div class="section-head">
+      <h2 id="duvidas-title" data-split set:html={rich(t.faq.title)} />
+      <p data-reveal style="--d:3">{t.faq.lede}</p>
     </div>
     <div class="faq">
       {faqs.map((f, i) => (
@@ -57,13 +57,13 @@ const faqs = t.faq.items;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 1.3rem 0;
+    padding: 1.45rem 0;
     cursor: pointer;
     list-style: none;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.0625rem;
-    letter-spacing: -0.01em;
+    font-size: 1.125rem;
+    letter-spacing: -0.015em;
     transition: color 0.2s;
   }
   summary::-webkit-details-marker {

@@ -1,20 +1,20 @@
 ---
 import Icon from './Icon.astro';
 import BrandIcon from './BrandIcon.astro';
-import { useT } from '../i18n/ui';
+import { useT, rich } from '../i18n/ui';
 const { t } = useT(Astro);
 const s = t.services;
 
 ---
 <section class="section" id="servicos" aria-labelledby="servicos-title">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <h2 id="servicos-title">{s.title}</h2>
-      <p>{s.lede}</p>
+    <div class="section-head">
+      <h2 id="servicos-title" data-split set:html={rich(s.title)} />
+      <p data-reveal style="--d:3">{s.lede}</p>
     </div>
 
     <div class="duo">
-      <article class="feature panel" data-reveal>
+      <div class="cell" data-reveal><article class="feature panel" data-spot data-play>
         <div class="feature-art" aria-hidden="true">
           <div class="resp">
             <div class="resp-bar"><span></span><span></span><span></span>
@@ -37,9 +37,9 @@ const s = t.services;
             {s.web.ticks.map((item) => <li><Icon name="check" size={17} /> {item}</li>)}
           </ul>
         </div>
-      </article>
+      </article></div>
 
-      <article class="feature panel" data-reveal style="--d:1">
+      <div class="cell" data-reveal style="--d:1"><article class="feature panel" data-spot data-play>
         <div class="feature-art art-mobile" aria-hidden="true">
           <figure class="mp ios">
             <div class="mp-frame">
@@ -68,17 +68,65 @@ const s = t.services;
             {s.mobile.ticks.map((item) => <li><Icon name="check" size={17} /> {item}</li>)}
           </ul>
         </div>
-      </article>
+      </article></div>
     </div>
 
-    <ul class="extras" data-reveal>
-      {s.extras.map((e) => (
-        <li>
-          <h3>{e.title}</h3>
-          <p>{e.text}</p>
-          <ul>
-            {e.items.map((it) => <li>{it}</li>)}
-          </ul>
+    <ul class="extras">
+      {s.extras.map((e, i) => (
+        <li data-reveal style={`--d:${i}`}>
+          <div class="extra panel" data-spot data-play>
+            <div class="glyph" aria-hidden="true">
+              {i === 0 && (
+                <svg viewBox="0 0 320 190" fill="none">
+                  <rect class="frame" x="70" y="34" width="180" height="122" rx="16" />
+                  <path class="ghost" d="M96 128 C126 40 194 176 224 66" />
+                  <path class="curve" d="M96 128 C126 40 194 176 224 66" pathLength="1" />
+                  <g class="handles">
+                    <path d="M96 128 126 58M224 66 194 142" />
+                    <circle cx="126" cy="58" r="4.5" /><circle cx="194" cy="142" r="4.5" />
+                  </g>
+                  <rect class="anchor" x="90" y="122" width="12" height="12" rx="3" />
+                  <rect class="anchor" x="218" y="60" width="12" height="12" rx="3" />
+                  <g class="swatches">
+                    <circle cx="272" cy="66" r="10" fill="#10d98a" /><circle cx="272" cy="95" r="10" fill="#22d3ee" /><circle cx="272" cy="124" r="10" fill="#eefaf5" />
+                  </g>
+                  <path class="pen" d="M0 0 15 8.5 8.4 10.2 5 16.4Z" />
+                </svg>
+              )}
+              {i === 1 && (
+                <svg viewBox="0 0 320 190" fill="none">
+                  {[0, 1, 2, 3, 4].map((c) => [0, 1].map((r) => (
+                    c === 2 && r === 0 ? null : <rect class="tile" x={48 + c * 47} y={36 + r * 47} width="36" height="36" rx="11" />
+                  )))}
+                  <rect class="slot" x="142" y="36" width="36" height="36" rx="11" />
+                  <path class="tray" d="M118 150v9a8 8 0 0 0 8 8h68a8 8 0 0 0 8-8v-9" />
+                  <g class="app">
+                    <rect x="142" y="36" width="36" height="36" rx="11" fill="#12dc8d" />
+                    <path d="m152 54.5 5.5 5.5 11-12" stroke="#03140d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="tick" />
+                  </g>
+                </svg>
+              )}
+              {i === 2 && (
+                <svg viewBox="0 0 320 190" fill="none">
+                  <circle class="track" cx="160" cy="95" r="66" />
+                  <circle class="spin" cx="160" cy="95" r="66" pathLength="100" />
+                  <circle class="dash" cx="160" cy="95" r="46" />
+                  <g class="node n1"><circle cx="160" cy="29" r="7" /></g>
+                  <g class="node n2"><circle cx="217.2" cy="128" r="7" /></g>
+                  <g class="node n3"><circle cx="102.8" cy="128" r="7" /></g>
+                  <g class="pulse">
+                    <rect x="138" y="73" width="44" height="44" rx="13" fill="#12dc8d" />
+                    <path d="M150 95.500a10 10 0 0 1 17.5-6.500m2.5 6a10 10 0 0 1-17.5 6.500M168 83.500v5.800h-5.800M152 107v-5.800h5.8" stroke="#03140d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                </svg>
+              )}
+            </div>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+            <ul>
+              {e.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </div>
         </li>
       ))}
     </ul>
@@ -88,8 +136,11 @@ const s = t.services;
 <style>
   .duo {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
+    grid-template-columns: 1.18fr 1fr;
+    gap: 1rem;
+  }
+  .cell {
+    display: grid;
   }
   .feature {
     position: relative;
@@ -99,7 +150,7 @@ const s = t.services;
   }
   .feature-art {
     position: relative;
-    height: 260px;
+    height: 312px;
     border-bottom: 1px solid var(--line);
     background:
       radial-gradient(60% 80% at 50% 100%, rgba(16, 217, 138, 0.14), transparent 70%),
@@ -111,8 +162,7 @@ const s = t.services;
     padding: 1.75rem 2rem 2rem;
   }
   .feature h3 {
-    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-    font-weight: 700;
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
   }
   .feature p {
     margin-top: 0.7rem;
@@ -237,8 +287,8 @@ const s = t.services;
     margin-top: 10px;
   }
   .resp-grid div {
-    height: 76px;
-    padding: 10px;
+    height: 146px;
+    padding: 12px;
     border-radius: 9px;
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.025);
@@ -297,8 +347,8 @@ const s = t.services;
   }
   .mp-frame {
     position: relative;
-    width: 116px;
-    height: 200px;
+    width: 134px;
+    height: 236px;
     padding: 24px 9px 0;
     border: 5px solid #1d2826;
     background: var(--surface);
@@ -368,7 +418,7 @@ const s = t.services;
     margin-top: 10px;
   }
   .mp-cards span {
-    height: 30px;
+    height: 38px;
     border-radius: 8px;
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.03);
@@ -434,46 +484,48 @@ const s = t.services;
     color: var(--ink-on-accent);
   }
 
-  /* Demais serviços */
+  /* Demais serviços: cada um com a sua ilustração em movimento */
   .extras {
     list-style: none;
-    margin: 1.25rem 0 0;
+    margin: 1rem 0 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border-radius: var(--radius-l, 22px);
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.012);
+    gap: 1rem;
   }
   .extras > li {
-    padding: 1.6rem 1.75rem 1.75rem;
+    display: grid;
   }
-  .extras > li + li {
-    border-left: 1px solid var(--line);
+  .extra {
+    padding: 0.75rem 0.75rem 1.6rem;
   }
-  .extras h3 {
-    font-size: 1.2rem;
-    font-weight: 650;
+  .extra > :not(.glyph) {
+    margin-inline: 0.85rem;
+  }
+  .extra h3 {
+    margin-top: 1.35rem;
+    font-size: 1.25rem;
     letter-spacing: -0.02em;
   }
-  .extras p {
+  .extra p {
     margin-top: 0.45rem;
     color: var(--muted);
     font-size: 0.97rem;
   }
-  .extras ul {
+  .extra ul {
     list-style: none;
-    margin: 1rem 0 0;
+    margin-top: 1rem;
+    margin-bottom: 0;
     padding: 0;
     display: grid;
     gap: 0.45rem;
     font-size: 0.92rem;
   }
-  .extras ul li {
+  .extra ul li {
     position: relative;
     padding-left: 1rem;
   }
-  .extras ul li::before {
+  .extra ul li::before {
     content: '';
     position: absolute;
     left: 0;
@@ -483,15 +535,163 @@ const s = t.services;
     border-radius: 50%;
     background: var(--emerald);
   }
+  .glyph {
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(60% 80% at 50% 110%, rgba(16, 217, 138, 0.16), transparent 70%),
+      rgba(3, 8, 7, 0.5);
+    overflow: hidden;
+  }
+  .glyph svg {
+    width: 100%;
+    height: 200px;
+  }
+  .glyph svg * {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* 1. Design: a curva se desenha entre as alças */
+  .frame {
+    fill: rgba(150, 255, 214, 0.03);
+    stroke: rgba(150, 255, 214, 0.16);
+  }
+  .ghost {
+    stroke: rgba(150, 255, 214, 0.16);
+    stroke-width: 2;
+  }
+  .curve {
+    stroke: var(--emerald);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    animation: g-draw 5s var(--ease-io) infinite;
+  }
+  .handles path {
+    stroke: rgba(34, 211, 238, 0.65);
+    stroke-width: 1.5;
+  }
+  .handles circle {
+    fill: var(--teal);
+  }
+  .anchor {
+    fill: var(--surface);
+    stroke: var(--text);
+    stroke-width: 2;
+  }
+  .pen {
+    fill: var(--text);
+    stroke: var(--bg);
+    stroke-width: 1.2;
+    offset-path: path('M96 128 C126 40 194 176 224 66');
+    offset-rotate: 0deg;
+    offset-anchor: 0 0;
+    animation: g-pen 5s var(--ease-io) infinite;
+  }
+  .swatches circle {
+    animation: g-pop 5s var(--ease-out) infinite;
+  }
+  .swatches circle:nth-child(2) { animation-delay: 0.15s; }
+  .swatches circle:nth-child(3) { animation-delay: 0.3s; }
+  .glyph {
+    --ease-io: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  @keyframes g-draw {
+    0%, 6% { stroke-dashoffset: 1; }
+    52%, 90% { stroke-dashoffset: 0; opacity: 1; }
+    98%, 100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+  @keyframes g-pen {
+    0%, 6% { offset-distance: 0%; }
+    52%, 100% { offset-distance: 100%; }
+  }
+  @keyframes g-pop {
+    0%, 44% { transform: scale(0); }
+    56%, 92% { transform: scale(1); }
+    100% { transform: scale(0); }
+  }
+
+  /* 2. Lojas: o app sobe e encaixa na grade */
+  .tile {
+    fill: rgba(150, 255, 214, 0.07);
+    stroke: rgba(150, 255, 214, 0.1);
+  }
+  .slot {
+    stroke: rgba(150, 255, 214, 0.45);
+    stroke-dasharray: 4 4;
+  }
+  .tray {
+    stroke: rgba(150, 255, 214, 0.35);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .app {
+    animation: g-rise 4.6s var(--ease-io) infinite;
+  }
+  .tick {
+    stroke-dasharray: 1;
+    animation: g-tick 4.6s var(--ease-out) infinite;
+  }
+  @keyframes g-rise {
+    0% { transform: translateY(88px) scale(0.7); opacity: 0; }
+    12%, 22% { transform: translateY(88px) scale(1); opacity: 1; }
+    50%, 90% { transform: none; opacity: 1; }
+    100% { transform: none; opacity: 0; }
+  }
+  @keyframes g-tick {
+    0%, 52% { stroke-dashoffset: 1; }
+    66%, 100% { stroke-dashoffset: 0; }
+  }
+
+  /* 3. Manutenção: ciclo contínuo de versões */
+  .track {
+    stroke: rgba(150, 255, 214, 0.14);
+    stroke-width: 2;
+  }
+  .spin {
+    stroke: var(--emerald);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 22 78;
+    animation: g-spin 6s linear infinite;
+  }
+  .dash {
+    stroke: rgba(34, 211, 238, 0.4);
+    stroke-dasharray: 3 7;
+    animation: g-spin 24s linear infinite reverse;
+  }
+  .node circle {
+    fill: var(--surface-2);
+    stroke: rgba(150, 255, 214, 0.5);
+    stroke-width: 2;
+    animation: g-node 6s linear infinite;
+  }
+  /* o arco começa às 3h: chega embaixo à direita, embaixo à esquerda e em cima */
+  .n2 circle { animation-delay: 0s; }
+  .n3 circle { animation-delay: 2s; }
+  .n1 circle { animation-delay: 4s; }
+  .pulse {
+    animation: g-pulse 2s var(--ease-out) infinite;
+  }
+  @keyframes g-spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes g-node {
+    0% { fill: #101b18; }
+    6%, 26% { fill: #10d98a; transform: scale(1.25); }
+    44%, 100% { fill: #101b18; transform: none; }
+  }
+  @keyframes g-pulse {
+    0% { transform: scale(0.95); }
+    35% { transform: scale(1.04); }
+    100% { transform: scale(0.95); }
+  }
 
   @media (max-width: 900px) {
     .duo,
     .extras {
       grid-template-columns: 1fr;
-    }
-    .extras > li + li {
-      border-left: 0;
-      border-top: 1px solid var(--line);
     }
     .feature-art {
       height: 240px;

@@ -1,18 +1,19 @@
 ---
-import { useT } from '../i18n/ui';
+import { useT, rich } from '../i18n/ui';
 const { t } = useT(Astro);
 const steps = t.process.steps;
 ---
-<section class="section process" id="processo" aria-labelledby="processo-title">
+<section class="section" id="processo" aria-labelledby="processo-title">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <h2 id="processo-title">{t.process.title}</h2>
-      <p>{t.process.lede}</p>
+    <div class="section-head">
+      <h2 id="processo-title" data-split set:html={rich(t.process.title)} />
+      <p data-reveal style="--d:3">{t.process.lede}</p>
     </div>
-    <ol class="steps" data-steps>
+    <!-- Cada etapa acende quando chega à altura de leitura (--p vem de scripts/motion.ts). -->
+    <ol class="steps">
       {steps.map((s, i) => (
-        <li style={`--i:${i}`}>
-          <span class="node" aria-hidden="true"><span>{i + 1}</span></span>
+        <li data-step>
+          <span class="num" aria-hidden="true">{i + 1}</span>
           <h3>{s.t}</h3>
           <p>{s.d}</p>
         </li>
@@ -22,150 +23,71 @@ const steps = t.process.steps;
 </section>
 
 <style>
-  .process {
-    background:
-      radial-gradient(50% 60% at 50% 0%, rgba(16, 217, 138, 0.07), transparent 70%),
-      var(--bg-2);
-    border-block: 1px solid var(--line);
-  }
   .steps {
-    --n: 5;
-    --draw: 2.2s;
-    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(var(--n), 1fr);
-    gap: 1.5rem;
+    border-top: 1px solid var(--line);
   }
-  .steps::before,
-  .steps::after {
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.5rem 1fr 1.1fr;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    padding: clamp(1.5rem, 2.6vw, 2.2rem) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  li::before {
     content: '';
     position: absolute;
-    top: 21px;
-    left: 22px;
-    right: calc(100% / var(--n) - 22px);
-    height: 2px;
-    border-radius: 999px;
-    background: var(--line-strong);
+    inset: 0 -1.25rem;
+    background: radial-gradient(45% 120% at 12% 100%, rgba(16, 217, 138, 0.12), transparent 70%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
+    mask-image: linear-gradient(90deg, transparent, #000 14%);
+    opacity: var(--p, 1);
+    pointer-events: none;
   }
-  .steps::after {
-    background: var(--grad);
-    box-shadow: 0 0 14px rgba(16, 217, 138, 0.6);
-  }
-  /* A linha se desenha da etapa 1 até a 5, e cada etapa acende quando a linha chega nela. */
-  .steps::before,
-  .steps::after {
+  li::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--emerald), var(--teal) 60%, transparent);
+    transform: scaleX(var(--p, 1));
     transform-origin: left;
-    transform: scaleX(var(--progress, 1));
-    transition: transform var(--draw) linear;
   }
-  .steps.is-armed {
-    --progress: 0;
+  .num {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: clamp(2.25rem, 3.6vw, 3rem);
+    line-height: 1;
+    color: var(--emerald);
+    transition: color 0.5s;
   }
-  .steps.is-armed.is-in {
-    --progress: 1;
+  h3 {
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    letter-spacing: -0.035em;
+    transition: color 0.5s, translate 0.7s var(--ease-out);
   }
-  .steps.is-armed li {
-    opacity: 0;
-    transform: translateY(10px);
-    transition:
-      opacity 0.5s var(--ease-out),
-      transform 0.5s var(--ease-out);
-    transition-delay: calc(var(--i) * var(--draw) / (var(--n) - 1));
-  }
-  .steps.is-armed li .node {
-    transform: scale(0.5);
-    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-    transition-delay: inherit;
-  }
-  .steps.is-armed.is-in li {
-    opacity: 1;
-    transform: none;
-  }
-  .steps.is-armed.is-in li .node {
-    transform: none;
-  }
-  .node {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--bg-2);
-    border: 2px solid var(--emerald);
-    box-shadow: 0 0 0 6px var(--bg-2), 0 0 24px -4px rgba(16, 217, 138, 0.7);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--text);
-  }
-  .steps h3 {
-    margin-top: 1.5rem;
-    font-size: 1.2rem;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-  }
-  .steps p {
-    margin-top: 0.5rem;
+  p {
+    max-width: 32rem;
     color: var(--muted);
-    font-size: 0.97rem;
   }
-  @media (max-width: 900px) {
-    .steps {
-      grid-template-columns: 1fr;
-      gap: 0;
+  :global(.js-reveal) li:not(.is-on) .num,
+  :global(.js-reveal) li:not(.is-on) h3 {
+    color: var(--faint);
+  }
+  :global(.js-reveal) li:not(.is-on) h3 {
+    translate: -0.6rem 0;
+  }
+  @media (max-width: 760px) {
+    li {
+      grid-template-columns: 3rem 1fr;
+      column-gap: 0.75rem;
     }
-    .steps li {
-      position: relative;
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      column-gap: 1.25rem;
-      padding-bottom: 2rem;
-    }
-    .steps li > :not(.node) {
+    li p {
       grid-column: 2;
-    }
-    .steps h3 {
-      margin-top: 0.55rem;
-    }
-    .node {
-      grid-row: span 2;
-    }
-    .steps::before,
-    .steps::after {
-      top: 22px;
-      bottom: 3.5rem;
-      left: 21px;
-      right: auto;
-      width: 2px;
-      height: auto;
-    }
-    .steps::before,
-    .steps::after {
-      transform-origin: top;
-      transform: scaleY(var(--progress, 1));
     }
   }
 </style>
-
-<script>
-  const el = document.querySelector<HTMLElement>('[data-steps]');
-  const estatico = new URLSearchParams(location.search).has('estatico');
-  if (el && !estatico && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el.classList.add('is-armed');
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          el.classList.add('is-in');
-          io.disconnect();
-        }
-      },
-      { threshold: 0.35 }
-    );
-    io.observe(el);
-  }
-</script>

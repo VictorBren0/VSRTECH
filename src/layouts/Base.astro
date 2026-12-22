@@ -84,40 +84,10 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <slot name="contract" />
     <a class="skip" href="#conteudo">{t.a11y.skip}</a>
     <slot />
+    <div class="progress" data-progress aria-hidden="true"></div>
+    <div class="cursor-light" data-light aria-hidden="true"></div>
     <script>
-      const root = document.documentElement;
-      // ?estatico desliga as animações de entrada (útil para capturas de tela)
-      const estatico = new URLSearchParams(location.search).has('estatico');
-      if (!estatico && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        root.classList.add('js-reveal');
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-in');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
-        );
-        document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-      }
-
-      // Links internos (#servicos, #contato…) rolam até a seção sem deixar o # na URL.
-      document.addEventListener('click', (e) => {
-        const a = (e.target as Element).closest?.('a[href^="#"]') as HTMLAnchorElement | null;
-        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const id = a.getAttribute('href')!.slice(1);
-        const target = id ? document.getElementById(id) : null;
-        if (!target) return;
-        e.preventDefault();
-        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-        target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-        target.focus({ preventScroll: true });
-        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-      });
+      import '../scripts/motion.ts';
     </script>
   </body>
 </html>

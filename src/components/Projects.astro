@@ -2,26 +2,28 @@
 import { projetos } from '../data/projetos';
 import Monogram from './Monogram.astro';
 import Icon from './Icon.astro';
-import { useT } from '../i18n/ui';
+import { useT, rich } from '../i18n/ui';
 const { t, lang } = useT(Astro);
 ---
 <section class="section projects" id="projetos" aria-labelledby="projetos-title">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <h2 id="projetos-title">{t.projects.title}</h2>
-      <p>{t.projects.lede}</p>
+    <div class="section-head">
+      <h2 id="projetos-title" data-split set:html={rich(t.projects.title)} />
+      <p data-reveal style="--d:3">{t.projects.lede}</p>
     </div>
 
     <ul class="list">
       {projetos.map((p, i) => (
-        <li class="project panel" data-reveal style={`--d:${i}`}>
-          <div class="shot">
+        <li data-reveal style={`--d:${i}`}><div class="project panel" data-spot>
+          <div class="shot" data-tilt>
             {p.imagem ? (
               <img src={p.imagem} alt={t.projects.alt(p.nome)} loading="lazy" decoding="async" />
             ) : (
               <div class="shot-placeholder" aria-hidden="true">
-                <Monogram size={40} />
-                <span>{t.projects.placeholder}</span>
+                {p.plataformas.includes('Web') && <div class="mock browser"><span><i></i><i></i><i></i></span><Monogram size={34} /></div>}
+                {p.plataformas.includes('iOS') && <div class="mock phone ios"><b></b><Monogram size={26} /></div>}
+                {p.plataformas.includes('Android') && <div class="mock phone android"><b></b><Monogram size={26} /></div>}
+                <em>{t.projects.placeholder}</em>
               </div>
             )}
           </div>
@@ -38,7 +40,7 @@ const { t, lang } = useT(Astro);
               </a>
             )}
           </div>
-        </li>
+        </div></li>
       ))}
     </ul>
   </div>
@@ -51,7 +53,10 @@ const { t, lang } = useT(Astro);
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 1.25rem;
+    gap: 1rem;
+  }
+  .list > li {
+    display: grid;
   }
   .project {
     display: flex;
@@ -73,19 +78,79 @@ const { t, lang } = useT(Astro);
   }
   .shot-placeholder {
     height: 100%;
-    display: grid;
-    place-content: center;
-    justify-items: center;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
     gap: 0.9rem;
-    color: var(--faint);
+    color: var(--muted);
     font-size: 0.8rem;
     background:
       radial-gradient(60% 70% at 50% 110%, rgba(16, 217, 138, 0.22), transparent 70%),
-      repeating-linear-gradient(90deg, rgba(150, 255, 214, 0.04) 0 1px, transparent 1px 48px),
-      repeating-linear-gradient(0deg, rgba(150, 255, 214, 0.04) 0 1px, transparent 1px 48px);
+      repeating-linear-gradient(90deg, rgba(150, 255, 214, 0.04) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(0deg, rgba(150, 255, 214, 0.04) 0 1px, transparent 1px 32px);
   }
-  .shot {
-    border-radius: 12px;
+  .shot-placeholder em {
+    position: absolute;
+    left: 0.9rem;
+    top: 0.75rem;
+    font-style: normal;
+  }
+  .mock {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(150, 255, 214, 0.3);
+    border-bottom: 0;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    box-shadow: 0 -14px 40px -14px rgba(16, 217, 138, 0.5);
+  }
+  .browser {
+    width: 56%;
+    height: 66%;
+    border-radius: 12px 12px 0 0;
+  }
+  .browser span {
+    position: absolute;
+    inset: 0 0 auto 0;
+    display: flex;
+    gap: 4px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .browser i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(150, 255, 214, 0.3);
+  }
+  .phone {
+    width: 19%;
+    height: 62%;
+    border-width: 2px;
+    border-radius: 18px 18px 0 0;
+  }
+  .phone.android {
+    border-radius: 12px 12px 0 0;
+  }
+  .phone b {
+    position: absolute;
+    top: 7px;
+    width: 38%;
+    height: 7px;
+    border-radius: 99px;
+    background: #000;
+  }
+  .phone.android b {
+    width: 7px;
+  }
+  .browser ~ .phone {
+    margin-left: -9%;
+    height: 48%;
+    z-index: 1;
+  }
+  .browser ~ .phone ~ .phone {
+    margin-left: 0;
   }
   .info {
     display: flex;
@@ -112,8 +177,7 @@ const { t, lang } = useT(Astro);
   }
   h3 {
     margin-top: 0;
-    font-size: 1.3rem;
-    font-weight: 700;
+    font-size: 1.25rem;
   }
   .client {
     margin-top: 0.35rem;
