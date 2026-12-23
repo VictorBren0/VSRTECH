@@ -22,7 +22,7 @@ npm run preview   # serve o dist/ localmente
 1. **Domínio**: depois de registrar o `.com.br`, troque `https://vsrtech.com.br` em `astro.config.mjs` e `src/config.ts`.
 2. **E-mail de contato**: `contato@vsrtech.com.br` (em `src/config.ts`). Crie a caixa de e-mail assim que o domínio estiver registrado.
 3. **Formulário**: crie um formulário em [formspree.io](https://formspree.io) (plano grátis) e cole a URL em `FORM_ENDPOINT` (`src/config.ts`). Enquanto estiver vazio, o envio abre o app de e-mail do visitante com a mensagem preenchida.
-4. **Projetos**: edite `src/data/projetos.ts` com nome, cliente, descrição, plataformas e link. Coloque os prints (proporção 16:10, `.webp` ou `.png`) em `public/projetos/` e remova `placeholder: true`.
+4. **Projetos**: edite `src/data/projetos.ts` com nome, categoria, descrição nos três idiomas, plataformas e links. Coloque as capas (proporção 16:10, `.webp`) em `public/projetos/`. Sem capa, o card mostra molduras genéricas.
 5. **Imagem de compartilhamento**: `public/og.png`, `og-en.png` e `og-es.png` são prints do topo de cada idioma; gere de novo se mudar o topo do site.
 
 ## Indexação no Google (SEO)

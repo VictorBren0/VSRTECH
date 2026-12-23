@@ -17,7 +17,7 @@ const { t, lang } = useT(Astro);
         <li data-reveal style={`--d:${i}`}><div class="project panel" data-spot>
           <div class="shot" data-tilt>
             {p.imagem ? (
-              <img src={p.imagem} alt={t.projects.alt(p.nome)} loading="lazy" decoding="async" />
+              <img src={p.imagem} alt={t.projects.alt(p.nome)} width="1280" height="800" loading="lazy" decoding="async" />
             ) : (
               <div class="shot-placeholder" aria-hidden="true">
                 {p.plataformas.includes('Web') && <div class="mock browser"><span><i></i><i></i><i></i></span><Monogram size={34} /></div>}
@@ -29,15 +29,23 @@ const { t, lang } = useT(Astro);
           </div>
           <div class="info">
             <h3>{p.nome}</h3>
-            <p class="client">{p.cliente}</p>
+            <p class="kind">{p.categoria[lang]}</p>
             <p class="desc">{p.descricao[lang]}</p>
             <ul class="tags" aria-label={t.projects.platforms}>
-              {p.plataformas.map((t) => <li>{t}</li>)}
+              {p.plataformas.map((name) => <li>{name}</li>)}
+              {p.encerrado && <li class="retired">{t.projects.retired}</li>}
             </ul>
-            {p.link && (
-              <a class="more" href={p.link} target="_blank" rel="noopener">
-                {t.projects.view} <Icon name="arrow" size={17} />
-              </a>
+            {p.links && (
+              <div class="links">
+                {p.links.map((l) => {
+                  const texto = l.tipo === 'site' ? t.projects.view : l.tipo;
+                  return (
+                    <a class="more" href={l.url} target="_blank" rel="noopener" aria-label={`${texto}: ${p.nome} (${t.projects.newTab})`}>
+                      {texto} <Icon name="arrow" size={17} />
+                    </a>
+                  );
+                })}
+              </div>
             )}
           </div>
         </div></li>
@@ -52,7 +60,7 @@ const { t, lang } = useT(Astro);
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
     gap: 1rem;
   }
   .list > li {
@@ -179,7 +187,7 @@ const { t, lang } = useT(Astro);
     margin-top: 0;
     font-size: 1.25rem;
   }
-  .client {
+  .kind {
     margin-top: 0.35rem;
     color: var(--emerald);
     font-weight: 600;
@@ -190,19 +198,29 @@ const { t, lang } = useT(Astro);
     color: var(--muted);
     font-size: 0.97rem;
   }
+  .tags .retired {
+    border-color: transparent;
+    padding-inline: 0.2rem;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-top: 0.6rem;
+  }
   .more {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    align-self: flex-start;
-    margin-top: 1.1rem;
+    min-height: 44px;
     font-weight: 600;
     color: var(--text);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(16, 217, 138, 0.5);
-    padding-bottom: 2px;
+    text-decoration: underline;
+    text-decoration-color: rgba(16, 217, 138, 0.5);
+    text-underline-offset: 6px;
   }
   .more:hover {
-    border-bottom-color: var(--teal);
+    text-decoration-color: var(--teal);
   }
 </style>

@@ -43,7 +43,7 @@ Visitors come from referrals, search, and social links; many on mobile. Primary 
 
 ## Evidence on Hand
 
-- The owner has real delivered projects that can be shown with client names. The actual list, screenshots, and descriptions still need to be supplied by the user; until then, portfolio entries are clearly marked placeholders.
+- Real projects on the site (supplied by the user, 2026-12-23): Atos Bank (iOS and Android, live), ShinoKai (Android, live), EletroMais (client website, live) and Spoth (iOS and Android, abandoned and removed from the stores: always marked as no longer available, never linked). Covers use only real screens from the stores and the products' own sites.
 - No testimonials, client logos, metrics, prices, or team size were provided: none may be invented.
 
 ## Product Principles

@@ -253,7 +253,7 @@ Depth comes from light: tonal gradient, 1px mint hairline, 1px inner highlight o
 - **Orbit** (`src/components/hero3d/`): React Three Fiber, loaded after the page. Devices make one turn every 30s, with no visible rings (user decision, 2026-12-22), and chips that follow each device and fade when it passes behind. It pauses off screen. A static SVG shows until it is ready and stays if WebGL is missing.
 - **Service features:** a browser frame that resizes through desktop, tablet and phone; an iOS and an Android phone side by side.
 - **Service glyphs:** a bezier curve being drawn (design), an app rising into the store grid (publishing), a version cycle (maintenance).
-- **Projects:** panel with a 16:10 shot that tilts under the cursor. Until real screenshots exist, frames match the project's platforms and read "Print do projeto".
+- **Projects:** panel with a 16:10 shot that tilts under the cursor. Two per row. Covers are built from real screens only, on the product's own color. A project without a cover gets frames of its platforms.
 - **Tech marquee:** names at 1.35 to 1.75rem, no tiles, pauses on hover.
 - **Process rows:** number, title, text. The rule under each row fills and the row lights as it reaches reading height (`--p`, set by `src/scripts/motion.ts`).
 - **FAQ, form, navigation:** native `details` with animated height; 50px fields with an emerald focus halo and inline errors; 76px bar that frosts on scroll.
